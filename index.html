@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Krunid Claw Quiz Studio</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap');
+:root {
+  --primary:#713acc;
+  --accent:#ff65bc;
+  --night:#1c1340;
+  --ink:#271940;
+  --muted:#766c89;
+  --line:#e8e2f1;
+  --surface:#fff;
+  --soft:#f6f3fb;
+  --shadow:0 15px 45px #26114218;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:#f5f2fb;
+  color:var(--ink);
+  font-family:"Noto Sans Thai", system-ui, sans-serif;
+  font-size:15px;
+  min-height:100vh;
+}
+button,input,textarea,select {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+  min-height:42px;
+  border:0;
+  border-radius:12px;
+  padding:10px 16px;
+  font-weight:700;
+  color:#fff;
+  background:linear-gradient(180deg,#9770e7,var(--primary));
+  box-shadow:0 4px 0 #5426a0;
+  transition:transform .13s,filter .13s;
+}
+button:hover {
+  filter:brightness(1.06);
+}
+button:active {
+  transform:translateY(3px);
+  box-shadow:none;
+}
+button:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline:3px solid #f6ab4b;
+  outline-offset:2px;
+}
+.ghost {
+  background:#f0e9fa;
+  color:#573798;
+  box-shadow:0 3px 0 #ddd0ef;
+}
+.danger {
+  background:#be355b;
+  box-shadow:0 3px 0 #8c1f3b;
+}
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px clamp(12px,4vw,52px);
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:25;
+}
+.brand {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:none;
+  color:var(--ink);
+  text-align:left;
+  padding:0;
+  box-shadow:none;
+  letter-spacing:.05em;
+  font-size:21px;
+}
+.brand small {
+  display:block;
+  font-size:10px;
+  letter-spacing:0;
+  color:var(--muted);
+}
+.brandIcon {
+  background:linear-gradient(135deg,#9d6bff,#f359b6);
+  border-radius:13px;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:28px;
+}
+.topActions,.actions,.toolbar,.row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.iconButton {
+  padding:8px 11px;
+  background:#f2ecfc;
+  color:#4a287d;
+  box-shadow:none;
+}
+.pill {
+  font-size:12px;
+  padding:5px 10px;
+  background:#e9f8ee;
+  color:#27734b;
+  border-radius:20px;
+  font-weight:700;
+}
+#app {
+  min-height:calc(100vh - 70px);
+}
+.hero {
+  background:radial-gradient(ellipse at 80% 25%,#7138bd 0,transparent 45%),linear-gradient(125deg,#14102e,#2f175b);
+  color:white;
+  padding:clamp(24px,5vw,64px);
+  min-height:550px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(20px,5vw,70px);
+  align-items:center;
+  overflow:hidden;
+}
+.hero h1 {
+  font-size:clamp(38px,6vw,76px);
+  line-height:1.05;
+  margin:16px 0;
+  letter-spacing:-2px;
+}
+.hero h1 span {
+  color:#ffb2e9;
+}
+.hero p {
+  color:#ded4f3;
+  max-width:510px;
+  font-size:18px;
+  line-height:1.7;
+}
+.heroTag {
+  color:#ffdc95;
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+.primaryLarge {
+  padding:14px 24px;
+  font-size:17px;
+  background:linear-gradient(#ff80ce,#df419b);
+  box-shadow:0 5px 0 #a32475;
+}
+.darkGhost {
+  background:#ffffff18;
+  box-shadow:none;
+  border:1px solid #ffffff30;
+}
+.heroMachine {
+  position:relative;
+  max-width:470px;
+  width:100%;
+  margin:auto;
+  transform:rotate(-2deg);
+  filter:drop-shadow(0 20px 22px #0f063c88);
+}
+.machine {
+  padding:12px;
+  background:linear-gradient(145deg,#d099ff,var(--primary) 50%,#38246c);
+  border:3px solid #e8ccff;
+  border-radius:26px;
+  box-shadow:inset 0 0 0 5px #ffffff24,0 10px 0 #231344;
+  min-width:0;
+}
+.machineSign {
+  text-align:center;
+  background:linear-gradient(#fff0ff,#dfb9ff);
+  border:3px solid #ffffffb0;
+  border-radius:14px;
+  color:#6b36ad;
+  font-size:clamp(18px,4vw,30px);
+  font-weight:900;
+  padding:7px;
+  letter-spacing:1px;
+  margin-bottom:10px;
+  text-shadow:0 2px 0 white;
+}
+.cabinet {
+  height:300px;
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+  border:5px solid #b88ae8;
+  background:radial-gradient(ellipse at 50% 100%,#8656d8,var(--night) 75%);
+  box-shadow:inset 0 0 25px #0008;
+}
+.cabinet:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 26%,#ffffff11 30%,#ffffff04 42%,transparent 46%);
+  pointer-events:none;
+}
+.rail {
+  position:absolute;
+  left:0;
+  right:0;
+  top:10px;
+  height:8px;
+  background:linear-gradient(#fff4c1,#eab84d);
+  box-shadow:0 0 13px #ffe795;
+}
+.claw {
+  position:absolute;
+  top:17px;
+  left:50%;
+  width:66px;
+  transform:translateX(-50%);
+  transition:left .22s,top .48s;
+  z-index:5;
+}
+.wire {
+  margin:auto;
+  width:5px;
+  height:30px;
+  background:linear-gradient(90deg,#888,#fff,#aaa);
+}
+.clawHead {
+  width:46px;
+  height:25px;
+  border-radius:8px 8px 15px 15px;
+  margin:auto;
+  background:linear-gradient(#fff3ff,#b183e5);
+  border:2px solid #f8e9ff;
+}
+.fingers {
+  display:flex;
+  justify-content:space-between;
+  width:60px;
+  margin:auto;
+}
+.fingers i {
+  width:18px;
+  height:34px;
+  border:5px solid #e7caff;
+  border-top:0;
+  border-right:0;
+  border-radius:0 0 0 15px;
+  transform:rotate(-25deg);
+}
+.fingers i:last-child {
+  transform:scaleX(-1) rotate(-25deg);
+}
+.ball {
+  position:absolute;
+  width:clamp(33px,9vw,57px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 28% 18%,#ffffffda,var(--ball) 35%,var(--ball) 68%,#311a59);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-weight:900;
+  font-size:27px;
+  border:1px solid #ffffffa0;
+  box-shadow:inset 0 -5px 12px #0004,0 5px 9px #0006;
+  text-shadow:0 2px 3px #0008;
+  transition:opacity .3s,transform .4s;
+}
+.ball.caught {
+  opacity:0;
+  transform:translateY(-80px) scale(.7);
+}
+.machineControls {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  align-items:center;
+  margin:15px 0 5px;
+}
+.machineControls button {
+  background:linear-gradient(#ffed9d,#f5af4f);
+  box-shadow:0 5px 0 #a9621c;
+  color:#4f2a57;
+  font-size:19px;
+}
+.machineControls .grab {
+  flex:1;
+  max-width:180px;
+  font-size:23px;
+  color:#fff;
+  background:linear-gradient(#ff92d8,#e043a4);
+  box-shadow:0 5px 0 #8e1d67;
+}
+.machineBottom {
+  height:36px;
+  width:42%;
+  background:#24113d;
+  box-shadow:inset 0 5px 8px #0009;
+  border:3px solid #9c71cc;
+  border-radius:9px;
+  margin:10px auto 0;
+  color:#d3b7ed;
+  text-align:center;
+  font-size:12px;
+  padding:5px;
+}
+.section {
+  max-width:1200px;
+  margin:auto;
+  padding:28px clamp(12px,3vw,36px);
+}
+.features,.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+}
+.panel,.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:19px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.card strong {
+  font-size:24px;
+  display:block;
+}
+.card h3 {
+  margin:8px 0 5px;
+}
+.muted {
+  color:var(--muted);
+}
+h1,h2,h3,p {
+  overflow-wrap:anywhere;
+}
+h1,h2 {
+  margin:0 0 16px;
+}
+.formGrid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  min-width:0;
+}
+.field.full {
+  grid-column:1/-1;
+}
+label {
+  font-weight:700;
+  font-size:13px;
+}
+input,select,textarea {
+  width:100%;
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #d9d1e7;
+  border-radius:10px;
+  color:var(--ink);
+  background:white;
+}
+textarea {
+  min-height:85px;
+  resize:vertical;
+}
+dialog {
+  width:min(660px,calc(100vw - 24px));
+  max-height:90vh;
+  overflow:auto;
+  border:1px solid #e3d7fa;
+  border-radius:22px;
+  padding:22px;
+  color:var(--ink);
+  box-shadow:0 20px 100px #140c3855;
+}
+dialog::backdrop {
+  background:#1d123eaa;
+}
+#dialogClose {
+  margin-top:14px;
+}
+#toast {
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  max-width:calc(100vw - 36px);
+  z-index:100;
+  color:white;
+  background:#281946;
+  box-shadow:var(--shadow);
+  border-radius:12px;
+  padding:12px 18px;
+  transform:translateX(130%);
+  transition:transform .25s;
+}
+#toast.show {
+  transform:translateX(0);
+}
+#busy {
+  position:fixed;
+  inset:0;
+  z-index:110;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:10px;
+  background:#f0e9faaf;
+  font-weight:700;
+}
+#busy[hidden] {
+  display:none;
+}
+.spinner {
+  width:33px;
+  height:33px;
+  border:4px solid #d8c9f1;
+  border-top-color:#7842ca;
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin {
+  to { transform:rotate(360deg); }
+}
+.admin {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  min-height:calc(100vh - 70px);
+}
+.admin.collapsed {
+  grid-template-columns:66px minmax(0,1fr);
+}
+.sidebar {
+  background:#21183e;
+  color:white;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.sidebar button {
+  text-align:left;
+  background:transparent;
+  box-shadow:none;
+  color:#d4cbea;
+  display:flex;
+  gap:9px;
+  align-items:center;
+  font-size:14px;
+  padding:9px;
+}
+.sidebar button.active {
+  background:#6d3fba;
+  color:white;
+}
+.collapsed .sidebar .navText {
+  display:none;
+}
+.content {
+  padding:24px;
+  min-width:0;
+}
+.tableWrap {
+  overflow:auto;
+  max-height:65vh;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin-top:15px;
+}
+table {
+  border-collapse:collapse;
+  width:100%;
+  font-size:13px;
+  background:white;
+}
+th,td {
+  padding:10px 12px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+th {
+  background:#f1eafa;
+  position:sticky;
+  top:0;
+  white-space:nowrap;
+}
+td {
+  max-width:290px;
+  overflow-wrap:anywhere;
+}
+td button {
+  font-size:12px;
+  padding:5px 10px;
+  min-height:31px;
+  margin:2px;
+}
+.gamePage {
+  background:radial-gradient(ellipse at 50% 15%,var(--primary),var(--night) 65%);
+  padding:20px 12px 36px;
+  color:white;
+  min-height:calc(100vh - 70px);
+}
+.gameWrap {
+  max-width:880px;
+  margin:auto;
+}
+.gameHeader {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.stat {
+  font-size:14px;
+  border-radius:12px;
+  background:#ffffff1e;
+  padding:8px 12px;
+}
+.gameGrid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 240px;
+  align-items:start;
+  gap:22px;
+  margin-top:18px;
+}
+.gameSide {
+  background:#ffffff16;
+  border:1px solid #ffffff25;
+  border-radius:18px;
+  padding:18px;
+}
+.gameSide .avatar {
+  font-size:65px;
+  text-align:center;
+}
+.progress {
+  background:#ffffff25;
+  height:10px;
+  border-radius:18px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.progress i {
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#ffd478,#ff8bd0);
+}
+.option {
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin:8px 0;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  cursor:pointer;
+  font-size:16px;
+}
+.option input {
+  width:19px;
+  height:19px;
+  accent-color:var(--primary);
+}
+.avatarGrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(85px,1fr));
+  gap:8px;
+}
+.avatarChoice {
+  box-shadow:none;
+  background:#f3edfc;
+  color:#553685;
+  font-size:12px;
+  padding:8px 4px;
+}
+.avatarChoice span {
+  display:block;
+  font-size:30px;
+}
+.avatarChoice.selected {
+  background:#dcc9fc;
+  outline:2px solid #8750d6;
+}
+.result {
+  max-width:720px;
+  margin:30px auto;
+  text-align:center;
+}
+.result .big {
+  font-size:52px;
+  font-weight:900;
+  color:#7444c4;
+}
+.cert {
+  text-align:center;
+  border:8px double #b48936;
+  padding:40px 15px;
+  background:#fffdf5;
+  color:#3a2e50;
+}
+.cert h1 {
+  font-size:38px;
+}
+.bar {
+  min-height:12px;
+  background:#e6d8fb;
+  border-radius:6px;
+  overflow:hidden;
+}
+.bar i {
+  display:block;
+  background:#8854d4;
+  height:12px;
+}
+.footer {
+  padding:22px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+@media(max-width:760px) {
+  .hero,.gameGrid {
+    grid-template-columns:1fr;
+  }
+  .heroMachine {
+    max-width:380px;
+    transform:none;
+  }
+  .admin {
+    grid-template-columns:66px minmax(0,1fr);
+  }
+  .sidebar .navText {
+    display:none;
+  }
+  .content {
+    padding:12px;
+  }
+  .formGrid {
+    grid-template-columns:1fr;
+  }
+  .topActions .pill {
+    display:none;
+  }
+  .gameSide {
+    order:-1;
+  }
+  .gameSide .avatar {
+    display:none;
+  }
+  .cabinet {
+    height:260px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:0.01ms!important;
+    transition-duration:0.01ms!important;
+  }
+}
+@media print {
+  .topbar,.sidebar,.toolbar,.actions,button,#toast,#busy {
+    display:none!important;
+  }
+  .admin {
+    display:block;
+  }
+  body,.panel {
+    background:white;
+    box-shadow:none;
+  }
+  .tableWrap {
+    overflow:visible;
+    max-height:none;
+  }
+  .cert {
+    min-height:175mm;
+  }
+  @page {
+    size:A4;
+    margin:12mm;
+  }
+}
+</style>
+
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="homeButton"><span class="brandIcon">✦</span><span>KCQS <small>Krunid Claw Quiz Studio</small></span></button>
+    <div class="topActions">
+      <span id="connection" class="pill">เชื่อมต่อ Google Sheets</span>
+      <button class="iconButton" id="soundButton" aria-label="เปิดหรือปิดเสียง">🔊</button>
+      <button class="iconButton" id="teacherButton" aria-label="ระบบครู">👨‍🏫</button>
+    </div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+  <dialog id="dialog"><div id="dialogBody"></div><button id="dialogClose" class="ghost">ปิด</button></dialog>
+  <div id="toast" role="status"></div>
+  <div id="busy" hidden><div class="spinner"></div>กำลังดำเนินการ...</div>
+  <script>
+const TYPES = ['mc2','mc3','mc4','mc5','boolean','multi','fill','short','essay','match','order','media'];
+const MODES = ['practice','exam','time','survival','challenge','multi','team','mystery'];
+const MODE_NAMES = ['ฝึกฝน','สอบจริง','แข่งกับเวลา','เอาตัวรอด','ภารกิจ','หลายคน','แข่งขันเป็นทีม','สุ่มภารกิจ'];
+const TABLES = ['Settings','Users','Teachers','Classrooms','Students','Subjects','QuestionBank','QuestionOptions','QuizSets','QuizItems','GameThemes','Characters','GameRooms','Participants','GameSessions','StudentAnswers','Scores','ManualGrading','Achievements','StudentRewards','Certificates','ActivityLogs'];
+
+function demoData() {
+  const d = {};
+  const stamp = new Date().toISOString();
+  TABLES.forEach(name => {
+    d[name] = [];
+  });
+  function add(table,id,body) {
+    d[table].push(Object.assign({id,createdAt:stamp,updatedAt:stamp,status:'active',sample:true},body));
+  }
+  [['school','โรงเรียนตัวอย่าง'],['teacher','ครูนิด'],['year','2569'],['term','2'],['logo',''],['sound',true],['background',''],['certificateThreshold',60]].forEach(([key,value],i) => add('Settings','set'+i,{key,value}));
+  add('Teachers','teacher-demo',{name:'ครูนิด',email:''});
+  const subjects = ['ภาษาไทย','คณิตศาสตร์','วิทยาศาสตร์และเทคโนโลยี','สังคมศึกษา','สุขศึกษาและพลศึกษา','ศิลปะ','การงานอาชีพ','ภาษาอังกฤษ'];
+  subjects.forEach((name,i) => add('Subjects','s'+i,{name,code:'SUB'+(i+1)}));
+  for (let i=1;i<=3;i++) {
+    add('Classrooms','c'+i,{name:'ป.'+i+'/1',level:'ป.'+i,year:'2569'});
+    for(let j=1;j<=10;j++) {
+      add('Students','st'+i+'-'+j,{name:'นักเรียนตัวอย่าง '+i+'-'+j,number:String(j).padStart(2,'0'),classroomId:'c'+i});
+    }
+  }
+  const themes = [
+    ['Purple Fantasy','#713acc','#ff65bc','#1c1340','✨'],['Candy Land','#db478e','#ffd76a','#52234f','🍬'],['Rainbow Arcade','#6d64df','#ff945e','#28365e','🌈'],['Space Adventure','#385ad8','#7ef4ff','#111f49','🚀'],['Underwater World','#0989a9','#6df9c9','#104352','🐠'],
+    ['Dinosaur Park','#50873d','#f6ce67','#243a26','🦕'],['Jungle Adventure','#39805c','#ffc66e','#153e34','🌿'],['Ocean Treasure','#286eae','#ffda77','#162f58','⚓'],['Magic School','#7e3a9f','#ffe296','#291941','🔮'],['Thai Festival','#bb643c','#ffe298','#57283b','🏮'],
+    ['Christmas Village','#287c61','#fd6969','#213e40','🎄'],['Halloween Party','#a454c3','#ff9f49','#291f40','🎃'],['Sakura Garden','#be6599','#ffd9ea','#63385c','🌸'],['Neon Cyber','#4d4ee8','#3ff5dc','#101b32','⚡'],['Robot Laboratory','#5b718d','#86e6fb','#253249','🤖'],
+    ['Animal Kingdom','#a66d38','#f8dc80','#493526','🐾'],['Princess Castle','#ad69d3','#fcbfd6','#5a3d81','🏰'],['Superhero Academy','#375ecc','#ff6a6a','#263950','🦸'],['Sports Arena','#24886b','#eddb67','#163b31','⚽'],['Krunid Classroom','#735bb6','#f4bd61','#302854','📚']
+  ];
+  themes.forEach(([name,primary,accent,background,emoji],i) => add('GameThemes','th'+i,{name,primary,accent,background,emoji}));
+  const actors = [['ครูนิด','👨‍🏫'],['นักเรียนชาย','👦'],['นักเรียนหญิง','👧'],['แมวน้อย','🐱'],['สุนัข','🐶'],['กระต่าย','🐰'],['แพนด้า','🐼'],['แพะน้อย','🐐'],['หมี','🐻'],['จิ้งจอก','🦊'],['ยูนิคอร์น','🦄'],['มังกร','🐉'],['หุ่นยนต์','🤖'],['นักบินอวกาศ','🧑‍🚀'],['สิงโต','🦁'],['ช้าง','🐘'],['นกฮูก','🦉'],['เพนกวิน','🐧'],['ไดโนเสาร์','🦕'],['นักมายากล','🧙']];
+  actors.forEach(([name,emoji],i) => add('Characters','ch'+i,{name,emoji,image:''}));
+  const curated = [
+    [0,'mc4','ข้อใดเป็นสระ',['ก','า','ม','น'],1,'า เป็นสระ'],
+    [0,'mc3','คำใดเป็นคำทักทาย',['สวัสดี','โต๊ะ','ดินสอ'],0,'สวัสดีใช้ทักทาย'],
+    [0,'fill','เติมคำ: กอ + อา = ? ',[],'กา','ประสมได้ กา'],
+    [0,'order','เรียงพยัญชนะตามลำดับ',['ค','ก','ข'],[1,2,0],'ก ข ค'],
+    [2,'mc4','พืชใช้ส่วนใดดูดน้ำ',['ใบ','ดอก','ราก','ผล'],2,'รากดูดน้ำ'],
+    [2,'boolean','ดวงอาทิตย์ให้แสงสว่าง',['จริง','เท็จ'],0,'ดวงอาทิตย์เป็นแหล่งแสง'],
+    [2,'multi','เลือกสิ่งมีชีวิต',['ต้นไม้','ก้อนหิน','แมว','โต๊ะ'],[0,2],'ต้นไม้และแมวเป็นสิ่งมีชีวิต'],
+    [2,'match','จับคู่สิ่งของกับวัสดุ',['แก้วน้ำ—แก้ว','เสื้อ—ผ้า','ช้อน—โลหะ'],['แก้ว','ผ้า','โลหะ'],'เลือกวัสดุให้ตรง'],
+    [3,'mc4','เมื่อพบผู้ใหญ่ที่รู้จักควรทำอย่างไร',['ทักทายสุภาพ','ตะโกน','ผลัก','ล้อเลียน'],0,'ทักทายอย่างสุภาพ'],
+    [3,'short','ยกตัวอย่างการช่วยเหลือเพื่อนหนึ่งอย่าง',[],'','ครูตรวจความเหมาะสม'],
+    [4,'mc4','ก่อนรับประทานอาหารควรทำอะไร',['ล้างมือ','วิ่งเล่น','ดูทีวี','นอน'],0,'ล้างมือด้วยสบู่'],
+    [4,'mc2','สิ่งใดเป็นการออกกำลังกาย',['กระโดดเชือก','นอนดูทีวี'],0,'กระโดดเชือกใช้กล้ามเนื้อ'],
+    [4,'mc5','เครื่องดื่มใดเหมาะเมื่อกระหายน้ำ',['น้ำหวาน','น้ำอัดลม','น้ำสะอาด','กาแฟ','ชานม'],2,'น้ำสะอาด'],
+    [4,'essay','อธิบายวิธีรักษาความสะอาดในชีวิตประจำวัน',[],'','ให้คะแนนตามเกณฑ์'],
+    [5,'mc3','แม่สีของงานระบายสีแบบพื้นฐานคือชุดใด',['แดง เหลือง น้ำเงิน','ดำ ขาว เทา','ชมพู ม่วง ส้ม'],0,'แม่สีแบบ RYB'],
+    [5,'media','สัญลักษณ์รูปดาวนี้มีแฉกกี่แฉก',['3','4','5','6'],2,'ดาวตัวอย่างมี 5 แฉก'],
+    [6,'mc4','หลังใช้กรรไกรควรทำอะไร',['วางบนพื้น','เก็บเข้าที่','โยนให้เพื่อน','ซ่อนไว้'],1,'เก็บในที่ปลอดภัย'],
+    [6,'boolean','ควรเก็บอุปกรณ์ทำงานหลังใช้งาน',['จริง','เท็จ'],0,'ช่วยให้ปลอดภัย'],
+    [7,'mc4','Cat แปลว่าอะไร',['หมา','แมว','นก','ปลา'],1,'Cat = แมว'],
+    [7,'fill','คำภาษาอังกฤษของสีแดง (ตัวพิมพ์เล็กหรือใหญ่ได้)',[],'red','Red = สีแดง']
+  ];
+  curated.forEach((q,i) => {
+    const [subject,type,prompt,options,answer,explanation] = q;
+    const media = type === 'media' ? 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cG9seWdvbiBwb2ludHM9IjUwLDQgNjQsMzUgOTgsMzggNzIsNjAgODIsOTQgNTAsNzQgMTgsOTQgMjgsNjAgMiwzOCAzNiwzNSIgZmlsbD0iI2ZmYmYzMCIvPjwvc3ZnPg==' : '';
+    add('QuestionBank','q'+i,{subjectId:'s'+subject,level:'ป.3',unit:'พื้นฐาน',standard:'',indicator:'',type,prompt,media,options,answer,explanation,points:10,seconds:45,difficulty:'easy',rubric:'ตอบตรงประเด็นและถูกต้อง (0–10 คะแนน)'});
+  });
+  for (let i=20;i<100;i++) {
+    const a = i-18;
+    const b = Math.min(a,(i%9)+1);
+    const op = i%2 ? '+' : '−';
+    const answer = i%2 ? a+b : a-b;
+    const options = [answer+2,answer,answer+3,answer+1].map(String);
+    add('QuestionBank','q'+i,{subjectId:'s1',level:'ป.3',unit:'การบวกและลบ',standard:'',indicator:'',type:'mc4',prompt:a+' '+op+' '+b+' = ?',media:'',options,answer:1,explanation:'คำตอบคือ '+answer,points:10,seconds:30,difficulty:'easy',rubric:''});
+  }
+  d.QuestionBank.forEach(q => add('QuestionOptions','opt'+q.id,{questionId:q.id,options:q.options}));
+  for(let i=0;i<10;i++) {
+    const ids = d.QuestionBank.slice(i*10,i*10+10).map(q => q.id);
+    add('QuizSets','quiz'+i,{name:'ชุดตัวอย่าง '+(i+1),subjectId:i===0?'s0':'s1',classroomId:'',questionIds:ids,count:5,pass:60,seconds:300,attempts:0,shuffle:true,shuffleOptions:true,review:true,skip:false,back:false,showScore:true,opens:'',closes:''});
+    ids.forEach((questionId,j) => add('QuizItems','qi'+i+'-'+j,{quizId:'quiz'+i,questionId,position:j}));
+  }
+  ['practice','exam','team'].forEach((mode,i) => add('GameRooms','room'+i,{name:['ห้องฝึกสนุก','ห้องสอบตัวอย่าง','ทีมท้าทาย'][i],pin:['123456','654321','333333'][i],quizId:'quiz'+i,mode,themeId:'th'+i,state:'open',opens:'',closes:''}));
+  [['First Grab','first','⭐'],['First Correct Answer','correct','🎯'],['Perfect Score','perfect','🏆'],['Quiz Master','pass','👑'],['Learning Hero','finish','🦸'],['Speed Master','speed','⚡'],['Five Correct Streak','streak5','🔥'],['Ten Correct Streak','streak10','💎'],['Mission Completed','finish','🎖️'],['Classroom Champion','perfect','🥇']].forEach(([name,condition,emoji],i)=>add('Achievements','a'+i,{name,condition,emoji}));
+  const sampleQuestion = d.QuestionBank.find(q=>q.type==='essay');
+  const sampleQuiz = Object.assign({},d.QuizSets[1],{questionIds:[sampleQuestion.id],count:1});
+  add('Participants','participant-demo',{roomId:'room1',studentId:'st3-01',nickname:'ตัวอย่างรอตรวจ',team:'',ready:true});
+  add('GameSessions','session-demo',{roomId:'room1',studentId:'st3-01',nickname:'ตัวอย่างรอตรวจ',team:'',token:'',questionIds:[sampleQuestion.id],snapshot:{quiz:sampleQuiz,questions:[sampleQuestion]},started:stamp,deadline:'',state:'finished',characterId:'ch3',cursor:0});
+  add('StudentAnswers','answer-demo',{sessionId:'session-demo',questionId:sampleQuestion.id,response:'อาบน้ำ ล้างมือ และแปรงฟัน',score:0,max:10,pending:true,submissionId:'sample',feedback:''});
+  add('Scores','score-demo',{sessionId:'session-demo',roomId:'room1',studentId:'st3-01',nickname:'ตัวอย่างรอตรวจ',team:'',score:0,max:10,pending:1,percent:0,passed:null,xp:0});
+  return d;
+}
+
+function shuffled(values) {
+  const out = values.slice();
+  for (let i=out.length-1;i>0;i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [out[i],out[j]] = [out[j],out[i]];
+  }
+  return out;
+}
+
+function grade(q,response) {
+  if (response === null || response === undefined) {
+    return {score:0,pending:false};
+  }
+  if (['short','essay'].includes(q.type)) {
+    return {score:0,pending:true};
+  }
+  const norm = v => String(v).normalize('NFKC').trim().toLowerCase();
+  let equal;
+  if (q.type === 'multi') {
+    equal = Array.isArray(response) && JSON.stringify(response.map(Number).sort((a,b)=>a-b)) === JSON.stringify(q.answer.map(Number).sort((a,b)=>a-b));
+  } else if (['order','match'].includes(q.type)) {
+    equal = Array.isArray(response) && Array.isArray(q.answer) && JSON.stringify(response.map(norm)) === JSON.stringify(q.answer.map(norm));
+  } else if (q.type === 'fill') {
+    equal = (Array.isArray(q.answer)?q.answer:[q.answer]).some(a=>norm(a)===norm(response));
+  } else {
+    equal = norm(response) === norm(q.answer);
+  }
+  return {score:equal?Number(q.points):0,pending:false};
+}
+
+function validateRecord(table,row) {
+  if (table === 'QuestionBank') {
+    if (!TYPES.includes(row.type) || !String(row.prompt||'').trim() || !(Number(row.points)>0 && Number(row.points)<=1000)) {
+      throw new Error('ตรวจสอบโจทย์ ประเภท และคะแนน');
+    }
+    if (!Array.isArray(row.options)) {
+      throw new Error('ตัวเลือกต้องเป็นรายการ');
+    }
+    const counts = {mc2:2,mc3:3,mc4:4,mc5:5,boolean:2,media:4};
+    if (counts[row.type] && (row.options.length!==counts[row.type] || !Number.isInteger(Number(row.answer)) || Number(row.answer)<0 || Number(row.answer)>=row.options.length)) {
+      throw new Error('จำนวนตัวเลือกหรือเฉลยไม่ถูกต้อง');
+    }
+    if (['multi','order','match'].includes(row.type) && !Array.isArray(row.answer)) {
+      throw new Error('เฉลยต้องเป็น JSON array');
+    }
+    if (row.type === 'multi' && (!row.answer.length || new Set(row.answer.map(Number)).size !== row.answer.length || row.answer.some(a=>!Number.isInteger(Number(a))||Number(a)<0||Number(a)>=row.options.length))) {
+      throw new Error('เฉลยหลายคำตอบไม่ถูกต้อง');
+    }
+    if (row.type === 'order' && (row.answer.length !== row.options.length || new Set(row.answer.map(Number)).size !== row.options.length || row.answer.some(a=>!Number.isInteger(Number(a))||Number(a)<0||Number(a)>=row.options.length))) {
+      throw new Error('เฉลยเรียงลำดับไม่ถูกต้อง');
+    }
+    if (row.type === 'match' && row.answer.length !== row.options.length) {
+      throw new Error('จำนวนคู่ไม่ตรง');
+    }
+    if (row.type === 'fill' && !String(row.answer||'').trim()) {
+      throw new Error('ต้องมีเฉลย');
+    }
+  }
+  if (table === 'QuizSets' && (!Array.isArray(row.questionIds) || !row.questionIds.length || !String(row.name||'').trim() || !Number.isInteger(Number(row.count)) || Number(row.count)<1 || Number(row.count)>row.questionIds.length || Number(row.count)>100 || !Number.isFinite(Number(row.pass)) || Number(row.pass)<0 || Number(row.pass)>100 || !Number.isFinite(Number(row.seconds)) || Number(row.seconds)<0)) {
+    throw new Error('ตรวจสอบชื่อ ชุดคำถาม จำนวนข้อ เวลา และคะแนนผ่าน');
+  }
+  if (table === 'GameRooms' && (!MODES.includes(row.mode) || !/^\d{6}$/.test(String(row.pin)) || !row.quizId || !['waiting','open','closed'].includes(row.state))) {
+    throw new Error('รหัสห้องต้องมี 6 หลักและตั้งค่าเกมให้ครบ');
+  }
+}
+
+function dispatch(action,payload,token,db,auth) {
+  const read = t => db.read(t).filter(r=>r.status!=='deleted');
+  const find = (t,id) => read(t).find(r=>r.id===id);
+  const requireRow = (t,id) => {
+    const r = find(t,id);
+    if (!r) {
+      throw new Error('ไม่พบข้อมูล '+t);
+    }
+    return r;
+  };
+  const save = (t,row) => {
+    const now = new Date().toISOString();
+    const old = row.id && find(t,row.id);
+    const next = Object.assign({},old||{},row,{id:row.id||auth.id(),createdAt:old?old.createdAt:now,updatedAt:now,status:row.status||'active'});
+    db.write(t,next);
+    return next;
+  };
+  const audit = (name,detail) => save('ActivityLogs',{action:name,actor:'teacher',detail});
+  const safeSession = s => {
+    const room = requireRow('GameRooms',s.roomId);
+    const quiz = s.snapshot.quiz;
+    const answers = read('StudentAnswers').filter(a=>a.sessionId===s.id);
+    return {id:s.id,token:s.token,nickname:s.nickname,mode:room.mode,roomName:room.name,theme:find('GameThemes',room.themeId),character:find('Characters',s.characterId),count:s.questionIds.length,answered:answers.length,deadline:s.deadline,state:s.state,roomState:room.state,skip:quiz.skip && room.mode!=='exam',back:quiz.back && room.mode!=='exam',review:room.mode!=='exam' && quiz.review,showScore:quiz.showScore,lives:Math.max(0,3-answers.filter(a=>!a.pending&&a.score===0).length)};
+  };
+  const session = () => {
+    const s = requireRow('GameSessions',payload.sessionId);
+    if (!token || token!==s.token) {
+      throw new Error('Session ไม่ถูกต้อง');
+    }
+    return s;
+  };
+  const complete = s => {
+    const existing = read('Scores').find(r=>r.sessionId===s.id);
+    const answers = read('StudentAnswers').filter(a=>a.sessionId===s.id);
+    const score = answers.reduce((n,a)=>n+Number(a.score),0);
+    const max = s.snapshot.questions.reduce((n,q)=>n+Number(q.points),0);
+    const pending = answers.filter(a=>a.pending).length;
+    const percent = max?Math.round(score/max*10000)/100:0;
+    const result = save('Scores',{id:existing&&existing.id,sessionId:s.id,roomId:s.roomId,studentId:s.studentId,nickname:s.nickname,team:s.team,score,max,pending,percent,passed:pending?null:percent>=Number(s.snapshot.quiz.pass),xp:score*2});
+    save('GameSessions',Object.assign({},s,{state:'finished'}));
+    const correct = answers.filter(a=>!a.pending&&a.score===a.max);
+    let streak = 0;
+    let longest = 0;
+    answers.forEach(a=>{
+      streak = !a.pending&&a.score===a.max?streak+1:0;
+      longest = Math.max(streak,longest);
+    });
+    const conditions = ['finish'];
+    if (answers.length) conditions.push('first');
+    if (correct.length) conditions.push('correct');
+    if (!pending&&score===max) conditions.push('perfect');
+    if (result.passed) conditions.push('pass');
+    if (Date.now()-Date.parse(s.started)<60000&&result.passed) conditions.push('speed');
+    if (longest>=5) conditions.push('streak5');
+    if (longest>=10) conditions.push('streak10');
+    read('Achievements').filter(a=>conditions.includes(a.condition)).forEach(a=>{
+      if (!read('StudentRewards').some(r=>r.sessionId===s.id&&r.achievementId===a.id)) {
+        save('StudentRewards',{sessionId:s.id,achievementId:a.id});
+      }
+    });
+    return result;
+  };
+  const resultFor = s => {
+    const result = read('Scores').find(r=>r.sessionId===s.id);
+    const quiz = s.snapshot.quiz;
+    const rewards = read('StudentRewards').filter(r=>r.sessionId===s.id).map(r=>find('Achievements',r.achievementId)).filter(Boolean);
+    const certificate = result && !result.pending && result.percent>=Number(read('Settings').find(r=>r.key==='certificateThreshold')?.value||60) && quiz.showScore;
+    const room = requireRow('GameRooms',s.roomId);
+    const rankings = quiz.showScore&&['multi','team'].includes(room.mode)?read('Scores').filter(r=>r.roomId===room.id&&!r.pending).sort((a,b)=>b.percent-a.percent).slice(0,20).map((r,i)=>({alias:r.sessionId===s.id?'คุณ':'ผู้เล่น '+(i+1),team:r.team,percent:r.percent})): [];
+    return {rankings,result:quiz.showScore?result:null,pending:result?.pending||0,rewards:quiz.showScore?rewards:[],certificate,settings:read('Settings').filter(r=>['school','teacher','logo'].includes(r.key))};
+  };
+  if (action==='login') return auth.login(payload.password);
+  if (action==='public') return {settings:read('Settings').filter(r=>['school','teacher','logo','sound','background'].includes(r.key)),characters:read('Characters'),themes:read('GameThemes')};
+  if (action==='join') {
+    const room = read('GameRooms').find(r=>String(r.pin)===String(payload.pin));
+    if (!room || room.state==='closed') throw new Error('ไม่พบห้องที่เปิดใช้งาน');
+    const quiz = requireRow('QuizSets',room.quizId);
+    const now = Date.now();
+    if ([room.opens,quiz.opens].some(v=>v&&now<Date.parse(v)) || [room.closes,quiz.closes].some(v=>v&&now>Date.parse(v))) throw new Error('อยู่นอกเวลาที่กำหนด');
+    const nickname = String(payload.nickname||'').trim().slice(0,60);
+    const number = String(payload.number||'').trim().slice(0,20);
+    if (!nickname||!number) throw new Error('ระบุชื่อและเลขที่');
+    const roster = quiz.classroomId?read('Students').filter(r=>r.classroomId===quiz.classroomId):[];
+    const student = roster.find(r=>String(r.number)===number);
+    if (quiz.classroomId&&!student) throw new Error('ไม่พบเลขที่ในห้องเรียน');
+    const studentId = student?.id||'guest:'+number;
+    const existing = read('GameSessions').filter(s=>s.roomId===room.id&&s.studentId===studentId);
+    if (existing.some(s=>s.state!=='finished')) throw new Error('มีรอบที่ยังไม่จบ ใช้ปุ่มเล่นต่อจากอุปกรณ์เดิม หรือติดต่อครู');
+    if (Number(quiz.attempts)>0&&existing.length>=Number(quiz.attempts)) throw new Error('เกินจำนวนครั้งที่กำหนด');
+    let ids = [...new Set(quiz.questionIds)].filter(id=>find('QuestionBank',id));
+    if (quiz.shuffle||room.mode==='mystery') ids = shuffled(ids);
+    ids = ids.slice(0,Number(quiz.count));
+    if (!ids.length) throw new Error('ไม่มีคำถาม');
+    const questions = ids.map(id=>{
+      const q = Object.assign({},requireRow('QuestionBank',id));
+      if (quiz.shuffleOptions && ['mc2','mc3','mc4','mc5','boolean','media','multi'].includes(q.type)) {
+        const order = shuffled(q.options.map((_,i)=>i));
+        q.options = order.map(i=>q.options[i]);
+        q.answer = Array.isArray(q.answer)?q.answer.map(i=>order.indexOf(Number(i))):order.indexOf(Number(q.answer));
+      }
+      return q;
+    });
+    save('Participants',{roomId:room.id,studentId,nickname,team:String(payload.team||'').slice(0,30),ready:true});
+    if (JSON.stringify({quiz,questions}).length>43000) throw new Error('ชุดคำถามมีขนาดใหญ่เกินไป กรุณาลดจำนวนข้อหรือใช้ URL รูปภาพ');
+    const s = save('GameSessions',{roomId:room.id,studentId,nickname,team:String(payload.team||'').slice(0,30),token:auth.id(),questionIds:ids,snapshot:{quiz,questions},started:'',deadline:'',state:'ready',characterId:payload.characterId,cursor:0});
+    return safeSession(s);
+  }
+  if (['resume','next','answer','finish','result','certificate','progress'].includes(action)) {
+    let s = session();
+    const room = requireRow('GameRooms',s.roomId);
+    let answers = read('StudentAnswers').filter(a=>a.sessionId===s.id);
+    if (s.state!=='finished' && (room.state==='closed'||(room.closes&&Date.now()>=Date.parse(room.closes))||(s.snapshot.quiz.closes&&Date.now()>=Date.parse(s.snapshot.quiz.closes))||(s.deadline&&Date.now()>=Date.parse(s.deadline)))) {
+      complete(s);
+      s = requireRow('GameSessions',s.id);
+    }
+    if (action==='resume'||action==='progress') return safeSession(s);
+    if (action==='result') return resultFor(s);
+    if (action==='certificate') {
+      if (!resultFor(s).certificate) throw new Error('ยังไม่ผ่านเงื่อนไข');
+      const existing = read('Certificates').find(r=>r.sessionId===s.id&&r.template===payload.template);
+      return existing||save('Certificates',{sessionId:s.id,template:String(payload.template||'classic'),code:auth.id().slice(0,12)});
+    }
+    if (s.state==='finished') return {finished:true,session:safeSession(s)};
+    if (room.state!=='open') throw new Error('รอครูเปิดห้อง');
+    if (s.state==='ready') {
+      const configured = Number(s.snapshot.quiz.seconds);
+      const secs = room.mode==='time'?Math.min(configured||60,60):configured;
+      s = save('GameSessions',Object.assign({},s,{state:'active',started:new Date().toISOString(),deadline:secs?new Date(Date.now()+secs*1000).toISOString():''}));
+    }
+    if (action==='finish') {
+      complete(s);
+      return {finished:true};
+    }
+    if (action==='next') {
+      const q = s.snapshot.questions.find(q=>!answers.some(a=>a.questionId===q.id));
+      if (!q) {
+        complete(s);
+        return {finished:true};
+      }
+      return {question:{id:q.id,prompt:q.prompt,type:q.type,options:q.type==='match'?q.options.map(o=>String(o).split('—')[0]):q.options,media:q.media,points:q.points,seconds:q.seconds,matchChoices:q.type==='match'?shuffled(q.answer):[]},session:safeSession(s)};
+    }
+    const q = s.snapshot.questions.find(q=>!answers.some(a=>a.questionId===q.id));
+    const previous = answers.find(a=>a.submissionId===payload.submissionId);
+    if (previous) return {accepted:true,duplicate:true,session:safeSession(s)};
+    if (!q||q.id!==payload.questionId||!payload.submissionId) throw new Error('คำถามไม่ตรงกับรอบปัจจุบัน');
+    if (payload.response===null && (!s.snapshot.quiz.skip||room.mode==='exam')) throw new Error('ไม่อนุญาตให้ข้าม');
+    if (JSON.stringify(payload.response||'').length>10000) throw new Error('คำตอบยาวเกินไป');
+    const g = grade(q,payload.response);
+    save('StudentAnswers',{sessionId:s.id,questionId:q.id,response:payload.response,score:g.score,max:q.points,pending:g.pending,submissionId:payload.submissionId,feedback:''});
+    answers = read('StudentAnswers').filter(a=>a.sessionId===s.id);
+    const state = safeSession(s);
+    if (answers.length===s.questionIds.length||(room.mode==='survival'&&state.lives===0)) {
+      complete(s);
+      state.state='finished';
+    }
+    return {accepted:true,session:state,feedback:state.review?{score:g.score,max:q.points,pending:g.pending,explanation:q.explanation}:null};
+  }
+  if (!auth.check(token)) throw new Error('กรุณาเข้าสู่ระบบครู');
+  if (action==='logout') return auth.logout(token);
+  if (action==='admin') {
+    const data = {};
+    TABLES.forEach(t=>{
+      data[t] = read(t).map(r=>{
+        const copy = Object.assign({},r);
+        delete copy.token;
+        delete copy.hash;
+        delete copy.salt;
+        if (t==='GameSessions') delete copy.snapshot;
+        if (t==='StudentAnswers') {
+          const s = find('GameSessions',r.sessionId);
+          const q = s?.snapshot?.questions?.find(q=>q.id===r.questionId);
+          if (q) {
+            copy.originalPrompt=q.prompt;
+            copy.originalRubric=q.rubric;
+          }
+        }
+        return copy;
+      });
+    });
+    return data;
+  }
+  const editable = ['Settings','Teachers','Classrooms','Students','Subjects','QuestionBank','QuizSets','GameThemes','Characters','GameRooms','Achievements'];
+  if (action==='save'||action==='import') {
+    const t = payload.table;
+    if (!editable.includes(t)) throw new Error('ตารางนี้แก้ไขโดยตรงไม่ได้');
+    const list = action==='import'?payload.rows:[payload.row];
+    if (!Array.isArray(list)||list.length>1500) throw new Error('จำนวนข้อมูลไม่ถูกต้อง');
+    const clean = list.map(raw=>{
+      const row = Object.assign({},raw);
+      delete row.token;
+      delete row.hash;
+      delete row.salt;
+      validateRecord(t,row);
+      if (t==='GameRooms'&&read(t).some(r=>r.id!==row.id&&String(r.pin)===String(row.pin))) throw new Error('รหัสห้องซ้ำ');
+      if (t==='QuizSets'&&row.questionIds.some(id=>!find('QuestionBank',id))) throw new Error('ไม่พบคำถามที่เลือก');
+      return row;
+    });
+    const result = clean.map(row=>{
+      const saved = save(t,row);
+      if (t==='QuestionBank') save('QuestionOptions',{id:'opt'+saved.id,questionId:saved.id,options:saved.options});
+      if (t==='QuizSets') {
+        read('QuizItems').filter(r=>r.quizId===saved.id).forEach(r=>save('QuizItems',Object.assign({},r,{status:'deleted'})));
+        saved.questionIds.forEach((questionId,position)=>save('QuizItems',{id:'qi-'+saved.id+'-'+position,quizId:saved.id,questionId,position}));
+      }
+      return saved;
+    });
+    audit(action,t+': '+result.length);
+    return result;
+  }
+  if (action==='delete') {
+    if (!editable.includes(payload.table)) throw new Error('ไม่อนุญาต');
+    const row = requireRow(payload.table,payload.id);
+    save(payload.table,Object.assign({},row,{status:'deleted'}));
+    audit('delete',payload.table+': '+payload.id);
+    return true;
+  }
+  if (action==='clearSamples') {
+    TABLES.forEach(t=>read(t).filter(r=>r.sample).forEach(r=>save(t,Object.assign({},r,{status:'deleted'}))));
+    return true;
+  }
+  if (action==='grade') {
+    const a = requireRow('StudentAnswers',payload.id);
+    const s = requireRow('GameSessions',a.sessionId);
+    const q = s.snapshot.questions.find(q=>q.id===a.questionId);
+    const score = Number(payload.score);
+    if (!['essay','short'].includes(q.type)||!Number.isFinite(score)||score<0||score>a.max) throw new Error('คะแนนไม่ถูกต้อง');
+    save('StudentAnswers',Object.assign({},a,{score,pending:false,feedback:String(payload.feedback||'')}));
+    save('ManualGrading',{answerId:a.id,score,feedback:String(payload.feedback||''),teacherId:'teacher'});
+    if (s.state==='finished') complete(s);
+    audit('grade',a.id);
+    return true;
+  }
+  if (action==='closeSession') {
+    complete(requireRow('GameSessions',payload.id));
+    return true;
+  }
+  throw new Error('ไม่พบคำสั่ง');
+}
+
+// Browser-only demonstration. Do not use with confidential student data.
+let localData;
+try {
+  localData=JSON.parse(localStorage.getItem('KCQS-demo-v1')||'null');
+} catch(e) {
+  localData=null;
+}
+if (!localData) localData=demoData();
+const localTeacherTokens=new Set();
+const localAuth={
+  id:()=>crypto.randomUUID(),
+  login:password=>{
+    if(String(password)!=='12345678') throw new Error('รหัสทดลองไม่ถูกต้อง');
+    const token=crypto.randomUUID();
+    localTeacherTokens.add(token);
+    return token;
+  },
+  check:token=>localTeacherTokens.has(token),
+  logout:token=>localTeacherTokens.delete(token)
+};
+function localApi(action,payload,token) {
+  const db={
+    read:table=>localData[table]||[],
+    write:(table,row)=>{
+      const rows=localData[table];
+      const index=rows.findIndex(r=>r.id===row.id);
+      if(index<0) rows.push(row);
+      else rows[index]=row;
+      localStorage.setItem('KCQS-demo-v1',JSON.stringify(localData));
+    }
+  };
+  try {
+    return {ok:true,data:dispatch(action,payload,token,db,localAuth)};
+  } catch(e) {
+    return {ok:false,error:e.message};
+  }
+}
+
+</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const app = $('#app');
+const dialog = $('#dialog');
+const state = {teacher:'',data:null,public:null,view:'home',section:'dashboard',sound:true,character:'ch3',session:null,question:null,pos:50,grabbing:false,collapsed:false};
+const types = {mc2:'ปรนัย 2 ตัวเลือก',mc3:'ปรนัย 3 ตัวเลือก',mc4:'ปรนัย 4 ตัวเลือก',mc5:'ปรนัย 5 ตัวเลือก',boolean:'ถูก/ผิด',multi:'หลายคำตอบ',fill:'เติมคำ',short:'คำตอบสั้น',essay:'อัตนัย',match:'จับคู่',order:'เรียงลำดับ',media:'ภาพหรือเสียง'};
+const modes = {practice:'ฝึกฝน',exam:'สอบจริง',time:'แข่งกับเวลา',survival:'เอาตัวรอด',challenge:'ภารกิจ',multi:'หลายคน',team:'ทีม',mystery:'ปริศนา'};
+const names = {Settings:'ตั้งค่าระบบ',Teachers:'ข้อมูลครู',Classrooms:'ห้องเรียน',Students:'นักเรียน',Subjects:'รายวิชา',QuestionBank:'คลังข้อสอบ',QuizSets:'ชุดข้อสอบ',GameRooms:'ห้องเกม',GameThemes:'ธีมเกม',Characters:'ตัวละคร',Achievements:'รางวัล',Scores:'ผลคะแนน',Participants:'ผู้เข้าร่วม',GameSessions:'รอบการเล่น',Certificates:'เกียรติบัตร',ActivityLogs:'ประวัติระบบ'};
+const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId = (t,id) => state.data?.[t]?.find(r=>r.id===id);
+const setting = key => (state.data?.Settings||state.public?.settings||[]).find(r=>r.key===key)?.value;
+const safeMedia = url => /^(https:\/\/|data:image\/(?:png|jpeg|webp|gif|svg\+xml);base64,|data:audio\/)/i.test(String(url||'')) ? esc(url) : '';
+const fmt = date => date?new Date(date).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'—';
+const uid = () => crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random();
+let toastTimer;
+let clockTimer;
+let lastPoll=0;
+function toast(message) {
+  $('#toast').textContent=message;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3500);
+}
+function sound(freq=500) {
+  if (!state.sound) return;
+  try {
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.frequency.value=freq;
+    osc.type='sine';
+    gain.gain.setValueAtTime(.06,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.16);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+.18);
+    osc.onended=()=>ctx.close();
+  } catch(e) {}
+}
+function call(action,payload={},token='',quiet=false) {
+  if (!quiet) $('#busy').hidden=false;
+  const promise = new Promise((resolve,reject)=>{
+    if (typeof google!=='undefined'&&google.script&&google.script.run) {
+      google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).api(action,payload,token);
+    } else if (typeof localApi==='function') {
+      try {
+        resolve(localApi(action,payload,token));
+      } catch(e) {
+        reject(e);
+      }
+    } else {
+      reject(new Error('ไม่พบ Backend'));
+    }
+  });
+  return promise.then(r=>{
+    if (!r.ok) throw new Error(r.error);
+    return r.data;
+  }).finally(()=>{
+    if (!quiet) $('#busy').hidden=true;
+  });
+}
+function fail(error) {
+  toast(error.message||String(error));
+}
+function modal(html) {
+  $('#dialogBody').innerHTML=html;
+  if (!dialog.open) dialog.showModal();
+}
+function closeModal() {
+  $('#dialogClose').hidden=false;
+  dialog.close();
+}
+$('#dialogClose').onclick=closeModal;
+dialog.addEventListener('cancel',event=>{
+  if (state.view==='game'&&state.question) event.preventDefault();
+});
+function download(filename,text,mime='text/plain') {
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([text],{type:mime}));
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+function csv(rows) {
+  if (!rows.length) return '';
+  const keys=Object.keys(rows[0]);
+  const cell=x=>{
+    let v=typeof x==='object'?JSON.stringify(x):String(x??'');
+    if (/^[=+\-@\t\r]/.test(v)) v="'"+v;
+    return '"'+v.replace(/"/g,'""')+'"';
+  };
+  return '\ufeff'+[keys.map(cell).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
+}
+function parseCSV(source) {
+  const rows=[];
+  let row=[],value='',quoted=false;
+  const s=source.replace(/^\uFEFF/,'');
+  for(let i=0;i<s.length;i++) {
+    const c=s[i];
+    if(c==='"') {
+      if(quoted&&s[i+1]==='"') {
+        value+='"';
+        i++;
+      } else quoted=!quoted;
+    } else if(c===','&&!quoted) {
+      row.push(value);
+      value='';
+    } else if((c==='\n'||c==='\r')&&!quoted) {
+      if(c==='\r'&&s[i+1]==='\n') i++;
+      row.push(value);
+      rows.push(row);
+      row=[];
+      value='';
+    } else value+=c;
+  }
+  if(quoted) throw new Error('CSV ไม่สมบูรณ์');
+  if(value||row.length) rows.push([...row,value]);
+  const header=rows.shift()||[];
+  return rows.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(header.map((k,i)=>{
+    const v=r[i]||'';
+    if(['options','answer','questionIds','points','seconds','count','pass','attempts','shuffle','shuffleOptions','review','skip','back','showScore'].includes(k)) {
+      try { return [k,JSON.parse(v)]; } catch(e) {}
+    }
+    return [k,v];
+  })));
+}
+function machine(interactive=false) {
+  const colors=['#f55caf','#48bafa','#f8c849','#ae78f5','#4dd6ab','#ff9358'];
+  return '<div class="machine"><div class="machineSign">★ CLAW QUEST ★</div><div class="cabinet" id="'+(interactive?'cabinet':'heroCabinet')+'"><div class="rail"></div><div class="claw" id="'+(interactive?'claw':'heroClaw')+'"><div class="wire"></div><div class="clawHead"></div><div class="fingers"><i></i><i></i></div></div>'+Array.from({length:18},(_,i)=>'<div class="ball" style="--ball:'+colors[i%6]+';left:'+(3+(i%6)*15)+'%;bottom:'+(8+Math.floor(i/6)*38+(i%2)*6)+'px">'+(i%7===0?'★':'?')+'</div>').join('')+'</div><div class="machineControls">'+(interactive?'<button id="left" aria-label="ซ้าย">◀</button><button id="grab" class="grab">GRAB</button><button id="right" aria-label="ขวา">▶</button>':'<button tabindex="-1" disabled>◀</button><button class="grab" tabindex="-1" disabled>GRAB</button><button tabindex="-1" disabled>▶</button>')+'</div><div class="machineBottom">ช่องรับลูกบอล</div></div>';
+}
+async function loadPublic() {
+  state.public=await call('public');
+  state.sound=setting('sound')!==false;
+  $('#connection').textContent=typeof localApi==='function'?'โหมดทดลอง · เครื่องนี้':'Google Sheets';
+  $('#soundButton').textContent=state.sound?'🔊':'🔇';
+}
+function goHome() {
+  clearInterval(clockTimer);
+  state.view='home';
+  state.question=null;
+  state.grabbing=false;
+  closeModal();
+  app.innerHTML='<section class="hero"><div><div class="heroTag">KRUNID LEARNING ARCADE</div><h1>คีบความรู้<br><span>เปิดโลกคำถาม!</span></h1><p>สนุกกับเกมตู้คีบลูกบอลปริศนา ตอบคำถามและสะสมดาวในทุกบทเรียน</p><div class="actions"><button class="primaryLarge" id="joinButton">▶ เข้าเล่นเกม</button><button class="darkGhost" id="helpButton">คู่มือการเล่น</button></div><p style="font-size:13px">'+esc(setting('school')||'Krunid Studio')+'</p></div><div class="heroMachine">'+machine()+'</div></section><section class="section"><div class="features"><div class="card"><strong>🎮</strong><h3>คีบลูกบอล</h3><span class="muted">ควบคุมแขนกลด้วยปุ่มหรือแป้นพิมพ์</span></div><div class="card"><strong>💡</strong><h3>ตอบคำถาม</h3><span class="muted">สนุกกับโจทย์หลากหลายรูปแบบ</span></div><div class="card"><strong>🏆</strong><h3>ดูความก้าวหน้า</h3><span class="muted">รับรางวัลและผลการเรียนรู้</span></div></div><div class="actions" style="margin-top:18px"><button class="ghost" id="resumeButton">↻ เล่นต่อจากรอบเดิม</button>'+(typeof localApi==='function'?'<button class="ghost" id="connectButton">เชื่อมระบบ Google Sheets จริง</button>':'')+'</div></section><footer class="footer">Krunid Studio • KCQS V1.0</footer>';
+  $('#joinButton').onclick=joinDialog;
+  $('#helpButton').onclick=()=>guide(false);
+  $('#resumeButton').onclick=resume;
+  if ($('#connectButton')) $('#connectButton').onclick=connectDialog;
+}
+function connectDialog() {
+  modal('<h2>เปิดระบบโรงเรียน</h2><p>วาง URL Web App ที่ได้จากการ Deploy Google Apps Script โปรแกรมจะเปิด Web App จริงในแท็บใหม่ ไม่ส่งข้อมูลตัวอย่างไปยังโรงเรียน</p><form id="connectForm"><label>URL /exec</label><input id="gasUrl" type="url" required placeholder="https://script.google.com/macros/s/.../exec"><button style="margin-top:12px">เปิด Web App</button></form>');
+  $('#connectForm').onsubmit=e=>{
+    e.preventDefault();
+    const url=$('#gasUrl').value.trim();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return toast('URL ไม่ถูกต้อง');
+    window.open(url,'_blank','noopener');
+  };
+}
+function joinDialog() {
+  state.character=state.character||'ch3';
+  modal('<h2>เข้าร่วมห้องเกม</h2><form id="joinForm"><div class="formGrid"><div class="field full"><label>รหัสห้อง 6 หลัก</label><input name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required placeholder="123456"></div><div class="field"><label>ชื่อเล่น / ชื่อที่ครูกำหนด</label><input name="nickname" required maxlength="60"></div><div class="field"><label>เลขที่ / รหัสนักเรียน</label><input name="number" required maxlength="20"></div><div class="field full"><label>ชื่อทีม (ถ้ามี)</label><input name="team" maxlength="30"></div></div><h3>เลือกตัวละคร</h3><div class="avatarGrid">'+(state.public?.characters||[]).map(c=>'<button type="button" class="avatarChoice '+(c.id===state.character?'selected':'')+'" data-char="'+esc(c.id)+'"><span>'+esc(c.emoji)+'</span>'+esc(c.name)+'</button>').join('')+'</div><button class="primaryLarge" style="margin-top:18px;width:100%">เริ่มเล่น</button></form>'+(typeof localApi==='function'?'<p class="muted">รหัสทดลอง 123456 / 654321 / 333333</p>':''));
+  dialog.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>{
+    state.character=b.dataset.char;
+    dialog.querySelectorAll('[data-char]').forEach(x=>x.classList.toggle('selected',x===b));
+  });
+  $('#joinForm').onsubmit=async e=>{
+    e.preventDefault();
+    try {
+      const payload=Object.fromEntries(new FormData(e.target));
+      payload.characterId=state.character;
+      state.session=await call('join',payload);
+      remember();
+      closeModal();
+      showGame();
+    } catch(error) { fail(error); }
+  };
+}
+function remember() {
+  try {
+    sessionStorage.setItem('kcqs-session',JSON.stringify({id:state.session.id,token:state.session.token}));
+  } catch(e) {}
+}
+async function resume() {
+  try {
+    const saved=JSON.parse(sessionStorage.getItem('kcqs-session')||'null');
+    if (!saved) throw new Error('ไม่พบรอบเดิมในแท็บนี้');
+    state.session=await call('resume',{sessionId:saved.id},saved.token);
+    showGame();
+  } catch(e) { fail(e); }
+}
+function gameCall(action,body={},quiet=false) {
+  return call(action,Object.assign({sessionId:state.session.id},body),state.session.token,quiet);
+}
+function showGame() {
+  clearInterval(clockTimer);
+  if (state.session.state==='finished') return showResult();
+  state.view='game';
+  state.question=null;
+  state.grabbing=false;
+  const s=state.session;
+  const theme=s.theme||{};
+  app.innerHTML='<section class="gamePage" style="--primary:'+color(theme.primary,'#713acc')+';--accent:'+color(theme.accent,'#ff65bc')+';--night:'+color(theme.background,'#1c1340')+'"><div class="gameWrap"><div class="gameHeader"><h2>'+esc(s.theme?.emoji||'')+' '+esc(s.roomName)+'</h2><div class="row"><span class="stat">'+esc(modes[s.mode]||s.mode)+'</span><span class="stat" id="timer">⏱ —</span><button class="darkGhost" id="fullscreen">⛶</button></div></div><div class="gameGrid"><div>'+machine(true)+'</div><aside class="gameSide"><div class="avatar">'+(safeMedia(s.character?.image)?'<img alt="ตัวละคร" style="max-width:100%;max-height:100px" src="'+safeMedia(s.character.image)+'">':esc(s.character?.emoji||'🐱'))+'</div><strong>'+esc(s.nickname)+'</strong><div class="progress"><i style="width:'+(100*s.answered/s.count)+'%"></i></div><p>ตอบแล้ว '+s.answered+' / '+s.count+' ข้อ</p>'+(s.mode==='survival'?'<p>❤️ '+s.lives+' หัวใจ</p>':'')+'<p id="gameMessage">'+(s.roomState==='open'?'เลื่อนแขนกล แล้วกด GRAB':'รอครูเปิดห้อง')+'</p><button class="darkGhost" id="refreshGame">รีเฟรชสถานะ</button><button class="darkGhost" id="finishButton" style="margin-top:9px">ส่งข้อสอบ</button></aside></div></div></section>';
+  state.pos=50;
+  const balls=[...app.querySelectorAll('.ball')];
+  balls.slice(0,Math.min(balls.length,Math.floor(s.answered*balls.length/s.count))).forEach(b=>b.classList.add('caught'));
+  $('#left').onclick=()=>move(-10);
+  $('#right').onclick=()=>move(10);
+  $('#grab').onclick=grab;
+  $('#refreshGame').onclick=async()=>{
+    try { state.session=await gameCall('resume'); showGame(); } catch(e) { fail(e); }
+  };
+  $('#finishButton').onclick=()=>{
+    if (confirm('ยืนยันส่งคำตอบทั้งหมดหรือไม่?')) gameCall('finish').then(showResult).catch(fail);
+  };
+  $('#fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.().catch(fail);
+  tick();
+  clockTimer=setInterval(tick,1000);
+}
+function color(value,fallback) {
+  return /^#[0-9a-f]{6}$/i.test(value||'')?value:fallback;
+}
+function tick() {
+  if (state.view!=='game'||!$('#timer')) return;
+  if (state.session.roomState!=='open' && Date.now()-lastPoll>5000 && !state.grabbing) {
+    lastPoll=Date.now();
+    gameCall('resume',{},true).then(s=>{
+      if(state.view==='game' && (s.roomState!==state.session.roomState||s.state==='finished')) {
+        state.session=s;
+        showGame();
+      }
+    }).catch(()=>{});
+  }
+  const d=state.session.deadline;
+  if (!d) {
+    $('#timer').textContent='⏱ ไม่จำกัด / รอเริ่ม';
+    return;
+  }
+  const secs=Math.max(0,Math.ceil((Date.parse(d)-Date.now())/1000));
+  $('#timer').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+  if (!secs) {
+    clearInterval(clockTimer);
+    gameCall('resume').then(s=>{
+      state.session=s;
+      if (s.state==='finished') showResult();
+    }).catch(fail);
+  }
+}
+function move(amount) {
+  if (state.grabbing||state.question||state.view!=='game') return;
+  state.pos=Math.max(8,Math.min(92,state.pos+amount));
+  $('#claw').style.left=state.pos+'%';
+  sound(320);
+}
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function grab() {
+  if (state.grabbing||state.question||state.view!=='game') return;
+  state.grabbing=true;
+  const gameId=state.session.id;
+  try {
+    $('#grab').disabled=true;
+    $('#gameMessage').textContent='กำลังคีบลูกบอล...';
+    sound(420);
+    const cabinet=$('#cabinet');
+    $('#claw').style.top=(cabinet.clientHeight-155)+'px';
+    await wait(500);
+    if(state.view!=='game'||state.session.id!==gameId) return;
+    const remaining=[...cabinet.querySelectorAll('.ball:not(.caught)')];
+    if(remaining.length) remaining.reduce((a,b)=>Math.abs(parseFloat(b.style.left)-state.pos)<Math.abs(parseFloat(a.style.left)-state.pos)?b:a).classList.add('caught');
+    $('#claw').style.top='17px';
+    $('#claw').style.left='82%';
+    await wait(500);
+    if(state.view!=='game'||state.session.id!==gameId) return;
+    const result=await gameCall('next');
+    if (result.finished) return showResult();
+    state.session=result.session;
+    state.question=result.question;
+    sound(700);
+    questionDialog();
+  } catch(e) {
+    fail(e);
+    if(state.view==='game') showGame();
+  } finally {
+    state.grabbing=false;
+  }
+}
+document.addEventListener('keydown',e=>{
+  if (state.view!=='game'||dialog.open||['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement?.tagName)) return;
+  if(['ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault();
+  if(e.key==='ArrowLeft') move(-10);
+  if(e.key==='ArrowRight') move(10);
+  if(e.key===' ') grab();
+});
+function questionDialog() {
+  const q=state.question;
+  const s=state.session;
+  let fields='';
+  if (['mc2','mc3','mc4','mc5','boolean','multi','media'].includes(q.type)) {
+    fields=q.options.map((o,i)=>'<label class="option"><input type="'+(q.type==='multi'?'checkbox':'radio')+'" name="response" value="'+i+'" '+(q.type!=='multi'?'required':'')+'>'+esc(o)+'</label>').join('');
+  } else if(q.type==='order') {
+    fields='<p>เลือกตัวเลือกตามลำดับที่ถูกต้อง</p>'+q.options.map((_,i)=>'<label>ตำแหน่ง '+(i+1)+'</label><select name="response" required><option value="">เลือก</option>'+q.options.map((v,j)=>'<option value="'+j+'">'+esc(v)+'</option>').join('')+'</select>').join('');
+  } else if(q.type==='match') {
+    fields=q.options.map(o=>'<label>'+esc(o)+'</label><select name="response" required><option value="">เลือก</option>'+q.matchChoices.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'</select>').join('');
+  } else {
+    fields='<label>คำตอบ</label><textarea name="response" required maxlength="2000"></textarea>';
+  }
+  const media=safeMedia(q.media);
+  const mediaHtml=media?(/\.(mp3|wav|ogg)(\?|$)|^data:audio/i.test(q.media)?'<audio controls src="'+media+'"></audio>':'<img alt="ภาพประกอบคำถาม" style="display:block;max-width:100%;max-height:200px;margin:auto" src="'+media+'">'):'';
+  modal('<div class="row"><span class="pill">ข้อ '+(s.answered+1)+' / '+s.count+'</span><span class="muted">'+esc(types[q.type])+' · '+q.points+' คะแนน</span></div><h2 style="margin-top:12px">'+esc(q.prompt)+'</h2>'+mediaHtml+'<form id="answerForm">'+fields+'<div class="actions" style="margin-top:16px"><button id="submitAnswer">ยืนยันคำตอบ</button>'+(s.skip?'<button class="ghost" type="button" id="skipAnswer">ข้ามข้อนี้</button>':'')+'</div></form>');
+  $('#dialogClose').hidden=true;
+  const submissionId=uid();
+  const send=async response=>{
+    $('#submitAnswer').disabled=true;
+    try {
+      const r=await gameCall('answer',{questionId:q.id,response,submissionId});
+      state.session=r.session||state.session;
+      if(r.finished) return showResult();
+      state.question=null;
+      $('#dialogClose').hidden=false;
+      if (r.feedback) {
+        sound(r.feedback.score===r.feedback.max?850:250);
+        modal('<h2>'+(r.feedback.pending?'บันทึกแล้ว · รอครูตรวจ':r.feedback.score===r.feedback.max?'🎉 ถูกต้อง!':'บันทึกคำตอบแล้ว')+'</h2><p>'+esc(r.feedback.explanation)+'</p><button id="nextButton">'+(state.session.state==='finished'?'ดูผล':'คีบลูกบอลถัดไป')+'</button>');
+        $('#nextButton').onclick=()=>{
+          closeModal();
+          showGame();
+        };
+        $('#dialogClose').hidden=true;
+      } else {
+        closeModal();
+        showGame();
+      }
+    } catch(e) {
+      fail(e);
+      $('#submitAnswer').disabled=false;
+      if (/คำถามไม่ตรง|Session|เวลาที่กำหนด/.test(e.message)) {
+        closeModal();
+        $('#dialogClose').hidden=false;
+        resume();
+      }
+    }
+  };
+  $('#answerForm').onsubmit=e=>{
+    e.preventDefault();
+    const data=new FormData(e.target).getAll('response');
+    let value;
+    if(q.type==='multi'||q.type==='order') {
+      value=data.map(Number);
+      if(!value.length||new Set(value).size!==value.length) return toast('กรุณาเลือกคำตอบให้ครบและไม่ซ้ำ');
+    } else if(q.type==='match') value=data;
+    else value=data[0];
+    send(value);
+  };
+  if($('#skipAnswer')) $('#skipAnswer').onclick=()=>send(null);
+}
+async function showResult() {
+  clearInterval(clockTimer);
+  closeModal();
+  $('#dialogClose').hidden=false;
+  state.view='result';
+  state.question=null;
+  try {
+    const r=await gameCall('result');
+    const score=r.result;
+    app.innerHTML='<section class="section"><div class="panel result"><div style="font-size:72px">🏆</div><h1>ภารกิจเสร็จสิ้น!</h1><p>'+esc(state.session.nickname)+'</p>'+(score?'<div class="big">'+score.score+' / '+score.max+'</div><p>'+score.percent+'% · '+(score.pending?'คะแนนชั่วคราว รอตรวจ '+score.pending+' ข้อ':score.passed?'ผ่านเกณฑ์':'ยังไม่ผ่านเกณฑ์')+'</p>':'<p>ครูจะประกาศผลตามการตั้งค่าห้อง</p>')+(r.rankings?.length?'<h3>อันดับในห้อง (นามแฝง)</h3>'+r.rankings.map((x,i)=>'<p>'+String(i+1)+'. '+esc(x.alias)+' · '+x.percent+'%</p>').join(''):'')+'<div class="cards">'+r.rewards.map(a=>'<div class="card"><strong>'+esc(a.emoji)+'</strong>'+esc(a.name)+'</div>').join('')+'</div><div class="actions" style="justify-content:center;margin-top:16px">'+(r.certificate?'<button id="getCert">เกียรติบัตร</button>':'')+'<button class="ghost" id="refreshResult">รีเฟรชผล</button><button class="ghost" id="returnHome">หน้าหลัก</button></div></div></section>';
+    $('#returnHome').onclick=goHome;
+    $('#refreshResult').onclick=showResult;
+    if($('#getCert')) $('#getCert').onclick=()=>certificate(score);
+  } catch(e) { fail(e); }
+}
+async function certificate(score) {
+  modal('<h2>เลือกแม่แบบ</h2><select id="certTheme"><option>Classic Gold</option><option>Lavender</option><option>Mint</option><option>Rose</option><option>Blue</option></select><button id="makeCert" style="margin-top:10px">สร้างเกียรติบัตร</button>');
+  $('#makeCert').onclick=async()=>{
+    try {
+      const template=$('#certTheme').value;
+      const record=await gameCall('certificate',{template});
+      const palette={'Classic Gold':'#b48936',Lavender:'#9a74ca',Mint:'#3c9e83',Rose:'#c96e9e',Blue:'#4c89c4'};
+      closeModal();
+      app.innerHTML='<section class="section"><div class="cert" style="border-color:'+palette[template]+'">'+(safeMedia(setting('logo'))?'<img alt="โลโก้โรงเรียน" style="max-width:90px;max-height:90px" src="'+safeMedia(setting('logo'))+'">':'')+'<p>'+esc(setting('school'))+'</p><h1>เกียรติบัตร</h1><p>ขอมอบให้</p><h2>'+esc(state.session.nickname)+'</h2><p>ผู้สำเร็จกิจกรรม '+esc(state.session.roomName)+'</p><p>คะแนน '+score.score+' / '+score.max+'</p><p>วันที่ '+esc(fmt(new Date()))+'</p><p>'+esc(setting('teacher'))+'</p><small>รหัส '+esc(record.code)+'</small></div><div class="actions" style="margin-top:15px"><button id="printCert">พิมพ์ / PDF</button><button class="ghost" id="backResult">กลับผลคะแนน</button></div></section>';
+      $('#printCert').onclick=()=>window.print();
+      $('#backResult').onclick=showResult;
+    } catch(e) { fail(e); }
+  };
+}
+function loginDialog() {
+  if(state.teacher) return loadAdmin();
+  modal('<h2>เข้าสู่ระบบครู</h2><form id="loginForm"><label>รหัสผ่านหรือ PIN</label><input id="password" type="password" required autocomplete="current-password"><div class="avatarGrid" style="margin:10px 0">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'ล้าง'].map(n=>'<button type="button" class="ghost" data-key="'+n+'">'+n+'</button>').join('')+'</div><button style="width:100%">เข้าสู่ระบบ</button></form>'+(typeof localApi==='function'?'<p class="muted">โหมดทดลอง: 12345678 (ไม่ใช้กับข้อมูลจริง)</p>':''));
+  dialog.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{
+    const input=$('#password');
+    const key=b.dataset.key;
+    input.value=key==='ล้าง'?'':key==='⌫'?input.value.slice(0,-1):input.value+key;
+  });
+  $('#loginForm').onsubmit=async e=>{
+    e.preventDefault();
+    try {
+      state.teacher=await call('login',{password:$('#password').value});
+      closeModal();
+      await loadAdmin();
+    } catch(error) { fail(error); }
+  };
+}
+async function loadAdmin(section=state.section) {
+  try {
+    state.data=await call('admin',{},state.teacher);
+    state.section=section;
+    renderAdmin();
+  } catch(e) { fail(e); }
+}
+const menu=[['dashboard','▦','แดชบอร์ด'],['Classrooms','▣','ห้องเรียน'],['Students','♟','นักเรียน'],['Subjects','▤','รายวิชา'],['QuestionBank','?','คลังข้อสอบ'],['QuizSets','☷','ชุดข้อสอบ'],['GameRooms','🎮','ห้องเกม'],['GameThemes','✦','ธีมเกม'],['Characters','☺','ตัวละคร'],['Participants','👥','ผู้เข้าร่วม'],['GameSessions','⏱','รอบการเล่น'],['grading','✓','ตรวจข้อเขียน'],['Scores','★','คะแนน'],['reports','▥','รายงาน'],['Achievements','🏅','รางวัล'],['Certificates','▧','เกียรติบัตร'],['Teachers','👨‍🏫','ข้อมูลครู'],['Settings','⚙','ตั้งค่าระบบ'],['ActivityLogs','≡','ประวัติระบบ'],['backup','⇩','นำเข้า / สำรอง'],['guide','i','คู่มือ']];
+function renderAdmin() {
+  clearInterval(clockTimer);
+  state.view='admin';
+  app.innerHTML='<div class="admin '+(state.collapsed?'collapsed':'')+'"><nav class="sidebar"><button id="collapse" aria-label="ย่อหรือขยายเมนู">☰ <span class="navText">KCQS Studio</span></button>'+menu.map(([id,icon,title])=>'<button data-nav="'+id+'" title="'+title+'" class="'+(state.section===id?'active':'')+'"><span>'+icon+'</span><span class="navText">'+title+'</span></button>').join('')+'<button id="logout">↪ <span class="navText">ออกจากระบบ</span></button></nav><section class="content" id="content"></section></div>';
+  $('#collapse').onclick=()=>{
+    state.collapsed=!state.collapsed;
+    renderAdmin();
+  };
+  app.querySelectorAll('[data-nav]').forEach(b=>b.onclick=()=>{
+    state.section=b.dataset.nav;
+    renderAdmin();
+  });
+  $('#logout').onclick=async()=>{
+    await call('logout',{},state.teacher).catch(fail);
+    state.teacher='';
+    state.data=null;
+    goHome();
+  };
+  if(state.section==='dashboard') dashboard();
+  else if(state.section==='grading') grading();
+  else if(state.section==='reports') reports();
+  else if(state.section==='backup') backup();
+  else if(state.section==='guide') guide(true);
+  else tableView(state.section);
+}
+function dashboard() {
+  const d=state.data;
+  const scores=d.Scores||[];
+  const average=scores.filter(r=>!r.pending).reduce((n,r)=>n+r.percent,0)/Math.max(1,scores.filter(r=>!r.pending).length);
+  const metrics=[['👥','นักเรียน',d.Students.length],['▣','ห้องเรียน',d.Classrooms.length],['📚','รายวิชา',d.Subjects.length],['❓','คำถาม',d.QuestionBank.length],['▤','ชุดข้อสอบ',d.QuizSets.length],['🎮','ห้องเปิด',d.GameRooms.filter(r=>r.state==='open').length],['⏱','ผู้เข้าร่วม',d.Participants.length],['🏁','จบรอบ',scores.length],['★','คะแนนเฉลี่ย',average.toFixed(1)+'%'],['✓','ผ่าน',scores.filter(r=>r.passed===true).length],['✗','ไม่ผ่าน',scores.filter(r=>r.passed===false).length],['✎','รอตรวจ',d.StudentAnswers.filter(r=>r.pending).length]];
+  $('#content').innerHTML='<div class="toolbar"><h1 style="margin:0">แดชบอร์ดครู</h1><button class="ghost" id="refreshAdmin">↻ รีเฟรช</button></div><p class="muted">'+esc(setting('school'))+' · ปีการศึกษา '+esc(setting('year'))+' / '+esc(setting('term'))+'</p><div class="cards">'+metrics.map(([icon,label,value])=>'<div class="card"><span>'+icon+' '+label+'</span><strong>'+value+'</strong></div>').join('')+'</div><div class="panel" style="margin-top:18px"><h2>ทางลัด</h2><div class="actions"><button data-short="QuestionBank">เพิ่มคำถาม</button><button data-short="QuizSets">สร้างชุดข้อสอบ</button><button data-short="GameRooms">สร้างห้องเกม</button><button data-go="grading" class="ghost">ตรวจข้อเขียน</button><button data-go="reports" class="ghost">รายงานผล</button><button id="wizard" class="ghost">ตั้งค่าข้อมูลโรงเรียน</button></div></div><div class="panel" style="margin-top:18px"><h2>ผลการเล่นล่าสุด</h2>'+tableHtml(scores.slice(-8).reverse(),['nickname','score','max','percent','pending'])+'</div>';
+  $('#refreshAdmin').onclick=()=>loadAdmin();
+  $('#wizard').onclick=()=>wizard();
+  app.querySelectorAll('[data-short]').forEach(b=>b.onclick=()=>editRecord(b.dataset.short));
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+    state.section=b.dataset.go;
+    renderAdmin();
+  });
+}
+const fields={
+  Settings:[['key','ชื่อการตั้งค่า'],['value','ค่า','json']],
+  Teachers:[['name','ชื่อครู'],['email','อีเมล']],
+  Classrooms:[['name','ชื่อห้อง'],['level','ระดับชั้น'],['year','ปีการศึกษา']],
+  Students:[['name','ชื่อ'],['number','เลขที่'],['classroomId','ห้องเรียน','ref','Classrooms']],
+  Subjects:[['name','รายวิชา'],['code','รหัสวิชา']],
+  QuestionBank:[['subjectId','รายวิชา','ref','Subjects'],['level','ระดับชั้น'],['unit','หน่วย'],['standard','มาตรฐาน'],['indicator','ตัวชี้วัด'],['type','ประเภท','select',types],['prompt','โจทย์','textarea'],['media','URL ภาพ/เสียง'],['options','ตัวเลือก (แยกบรรทัด)','lines'],['answer','เฉลย (JSON หรือข้อความ)','json'],['explanation','คำอธิบาย','textarea'],['points','คะแนน','number'],['seconds','เวลาแนะนำ (วินาที)','number'],['difficulty','ระดับ','select',{easy:'ง่าย',medium:'ปานกลาง',hard:'ยาก'}],['rubric','เกณฑ์ตรวจ','textarea']],
+  QuizSets:[['name','ชื่อชุดข้อสอบ'],['subjectId','รายวิชา','ref','Subjects'],['classroomId','กำหนดห้องเรียน','ref','Classrooms'],['questionIds','เลือกคำถาม','questions'],['count','จำนวนข้อ','number'],['pass','เกณฑ์ผ่าน (%)','number'],['seconds','เวลารวม (วินาที)','number'],['attempts','จำนวนครั้ง (0 = ไม่จำกัด)','number'],['shuffle','สุ่มข้อ','bool'],['shuffleOptions','สุ่มตัวเลือก','bool'],['review','แสดงคำอธิบายในโหมดฝึก','bool'],['skip','อนุญาตข้ามในโหมดฝึก','bool'],['back','ย้อนกลับ (สงวนสำหรับรุ่นถัดไป)','bool'],['showScore','แสดงคะแนน','bool'],['opens','เปิดสอบ','datetime-local'],['closes','ปิดสอบ','datetime-local']],
+  GameRooms:[['name','ชื่อห้อง'],['pin','รหัสห้อง 6 หลัก'],['quizId','ชุดข้อสอบ','ref','QuizSets'],['mode','โหมด','select',modes],['themeId','ธีม','ref','GameThemes'],['state','สถานะ','select',{waiting:'รอเริ่ม',open:'เปิด',closed:'ปิด'}],['opens','เวลาเปิด','datetime-local'],['closes','เวลาปิด','datetime-local']],
+  GameThemes:[['name','ชื่อธีม'],['primary','สีหลัก','color'],['accent','สีเสริม','color'],['background','พื้นหลัง','color'],['emoji','ไอคอน']],
+  Characters:[['name','ชื่อ'],['emoji','Emoji'],['image','URL รูป']],
+  Achievements:[['name','ชื่อ'],['condition','เงื่อนไข','select',{first:'คีบครั้งแรก',correct:'ตอบถูก',perfect:'เต็ม',pass:'ผ่าน',finish:'จบเกม',speed:'ภายใน 60 วินาที',streak5:'ถูกติดกัน 5',streak10:'ถูกติดกัน 10'}],['emoji','Emoji']]
+};
+const columns={
+  Settings:['key','value'],Teachers:['name','email'],Classrooms:['name','level','year'],Students:['number','name','classroomId'],Subjects:['code','name'],QuestionBank:['prompt','type','subjectId','points','difficulty'],QuizSets:['name','count','pass','seconds'],GameRooms:['name','pin','mode','state','quizId'],GameThemes:['name','primary','accent','background'],Characters:['emoji','name','image'],Achievements:['emoji','name','condition'],Scores:['nickname','roomId','score','max','percent','pending','passed','xp'],Participants:['nickname','roomId','team','ready'],GameSessions:['nickname','roomId','state','started','deadline'],Certificates:['code','sessionId','template','createdAt'],ActivityLogs:['action','actor','detail','createdAt']
+};
+const labels={id:'ID',name:'ชื่อ',nickname:'ชื่อเล่น',number:'เลขที่',classroomId:'ห้องเรียน',subjectId:'วิชา',quizId:'ชุดข้อสอบ',roomId:'ห้องเกม',prompt:'คำถาม',type:'ประเภท',points:'คะแนน',difficulty:'ระดับ',count:'จำนวนข้อ',pass:'เกณฑ์ผ่าน',seconds:'เวลา (วินาที)',pin:'รหัสห้อง',mode:'โหมด',state:'สถานะ',score:'ได้',max:'เต็ม',percent:'ร้อยละ',pending:'รอตรวจ',passed:'ผ่าน',xp:'XP',createdAt:'วันที่',started:'เริ่ม',deadline:'หมดเวลา',team:'ทีม',primary:'สีหลัก',accent:'สีเสริม',background:'พื้นหลัง',key:'การตั้งค่า',value:'ค่า',code:'รหัส',level:'ระดับ',year:'ปี',email:'อีเมล',condition:'เงื่อนไข',emoji:'ไอคอน',action:'กิจกรรม',actor:'ผู้ดำเนินการ',detail:'รายละเอียด',template:'แม่แบบ'};
+function display(k,v) {
+  if(k==='type') return types[v]||v;
+  if(k==='mode') return modes[v]||v;
+  const ref={classroomId:'Classrooms',subjectId:'Subjects',quizId:'QuizSets',roomId:'GameRooms'}[k];
+  if(ref) return byId(ref,v)?.name||v||'—';
+  if(['createdAt','started','deadline','updatedAt'].includes(k)) return fmt(v);
+  if(typeof v==='boolean') return v?'ใช่':'ไม่';
+  if(Array.isArray(v)||typeof v==='object'&&v!==null) return JSON.stringify(v);
+  return v??'—';
+}
+function tableHtml(rows,cols,actions) {
+  return '<div class="tableWrap"><table><thead><tr>'+cols.map(c=>'<th>'+esc(labels[c]||c)+'</th>').join('')+(actions?'<th>จัดการ</th>':'')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>'<td>'+esc(display(c,r[c]))+'</td>').join('')+(actions?'<td>'+actions(r)+'</td>':'')+'</tr>').join('')+(!rows.length?'<tr><td colspan="'+(cols.length+(actions?1:0))+'">ยังไม่มีข้อมูล</td></tr>':'')+'</tbody></table></div>';
+}
+function tableView(table) {
+  const rows=state.data[table]||[];
+  const cols=columns[table]||['id'];
+  const editable=Boolean(fields[table]);
+  $('#content').innerHTML='<h1>'+esc(names[table]||table)+'</h1><div class="panel"><div class="toolbar">'+(editable?'<button id="addRecord">＋ เพิ่มข้อมูล</button>':'')+'<button class="ghost" id="reload">↻ รีเฟรช</button><button class="ghost" id="exportTable">CSV</button><button class="ghost" id="printTable">พิมพ์</button><input id="filter" style="max-width:260px" placeholder="ค้นหา..."><span class="muted">'+rows.length+' รายการ</span></div><div id="tableArea"></div></div>';
+  const draw=()=>{
+    const query=$('#filter').value.toLowerCase();
+    const visible=rows.filter(r=>JSON.stringify(r).toLowerCase().includes(query));
+    $('#tableArea').innerHTML=tableHtml(visible,cols,editable||table==='GameSessions'?r=>{
+      const id=esc(r.id);
+      return (editable?'<button data-edit="'+id+'">แก้ไข</button><button class="ghost" data-copy="'+id+'">ทำสำเนา</button><button class="danger" data-delete="'+id+'">ลบ</button>':'')+(table==='GameRooms'?'<button class="ghost" data-share="'+id+'">แชร์</button><button class="ghost" data-open="'+id+'">'+(r.state==='open'?'ปิด':'เปิด')+'</button>':'')+(table==='GameSessions'&&r.state!=='finished'?'<button data-end="'+id+'">จบรอบ</button>':'');
+    }:null);
+    app.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editRecord(table,b.dataset.edit));
+    app.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>editRecord(table,b.dataset.copy,true));
+    app.querySelectorAll('[data-delete]').forEach(b=>b.onclick=async()=>{
+      if(confirm('ลบรายการนี้หรือไม่?')) {
+        try { await call('delete',{table,id:b.dataset.delete},state.teacher); await loadAdmin(); } catch(e) { fail(e); }
+      }
+    });
+    app.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{
+      const room=byId(table,b.dataset.share);
+      modal('<h2>แชร์ห้องเกม</h2><div class="big">'+esc(room.pin)+'</div><p>เปิดหน้า KCQS แล้วกรอกรหัสนี้</p><button id="copyPin">คัดลอกรหัส</button>');
+      $('#copyPin').onclick=()=>navigator.clipboard.writeText(String(room.pin)).then(()=>toast('คัดลอกแล้ว')).catch(fail);
+    });
+    app.querySelectorAll('[data-open]').forEach(b=>b.onclick=async()=>{
+      const room=byId(table,b.dataset.open);
+      await saveRecord(table,Object.assign({},room,{state:room.state==='open'?'closed':'open'}));
+    });
+    app.querySelectorAll('[data-end]').forEach(b=>b.onclick=async()=>{
+      if(confirm('จบรอบนี้หรือไม่?')) {
+        try { await call('closeSession',{id:b.dataset.end},state.teacher); await loadAdmin(); } catch(e) { fail(e); }
+      }
+    });
+  };
+  $('#filter').oninput=draw;
+  $('#reload').onclick=()=>loadAdmin();
+  $('#exportTable').onclick=()=>download(table+'.csv',csv(rows),'text/csv;charset=utf-8');
+  $('#printTable').onclick=()=>window.print();
+  if(editable) $('#addRecord').onclick=()=>editRecord(table);
+  draw();
+}
+function defaults(table) {
+  if(table==='QuestionBank') return {type:'mc4',options:['','','',''],answer:0,points:10,seconds:30,difficulty:'easy',level:'ป.3'};
+  if(table==='QuizSets') return {questionIds:[],count:5,pass:60,seconds:300,attempts:1,shuffle:true,shuffleOptions:true,review:true,showScore:true,skip:false,back:false};
+  if(table==='GameRooms') return {pin:String(Math.floor(100000+Math.random()*900000)),mode:'practice',themeId:'th0',state:'waiting'};
+  if(table==='GameThemes') return {primary:'#713acc',accent:'#ff65bc',background:'#1c1340'};
+  return {};
+}
+function formField([key,label,type='text',options],row) {
+  const v=row[key];
+  const id='f-'+key;
+  let input;
+  if(type==='ref'||type==='select') {
+    const opts=type==='ref'?(state.data[options]||[]).map(r=>[r.id,r.name||r.prompt||r.id]):Object.entries(options);
+    input='<select id="'+id+'" name="'+key+'"><option value="">— เลือก —</option>'+opts.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(v)===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select>';
+  } else if(type==='bool') {
+    input='<select id="'+id+'" name="'+key+'"><option value="true" '+(v===true?'selected':'')+'>เปิด</option><option value="false" '+(v!==true?'selected':'')+'>ปิด</option></select>';
+  } else if(type==='questions') {
+    input='<div style="max-height:230px;overflow:auto;border:1px solid var(--line);padding:8px">'+state.data.QuestionBank.map(q=>'<label class="option"><input type="checkbox" name="'+key+'" value="'+esc(q.id)+'" '+((v||[]).includes(q.id)?'checked':'')+'>'+esc(q.prompt)+'</label>').join('')+'</div>';
+  } else if(['textarea','json','lines'].includes(type)) {
+    input='<textarea id="'+id+'" name="'+key+'">'+esc(type==='json'&&typeof v!=='string'?JSON.stringify(v??''):type==='lines'?(v||[]).join('\n'):v??'')+'</textarea>';
+  } else {
+    let value=v??'';
+    if(type==='datetime-local'&&value) {
+      const d=new Date(value);
+      value=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+    }
+    input='<input id="'+id+'" name="'+key+'" type="'+type+'" value="'+esc(value)+'" '+(type==='number'?'min="0" step="any"':'')+'>';
+  }
+  return '<div class="field '+(['textarea','questions','lines','json'].includes(type)?'full':'')+'"><label for="'+id+'">'+esc(label)+'</label>'+input+'</div>';
+}
+function editRecord(table,id,copy=false) {
+  const schema=fields[table];
+  const existing=id?byId(table,id):null;
+  const row=Object.assign({},defaults(table),existing||{});
+  if(copy) {
+    delete row.id;
+    row.name=row.name?row.name+' (สำเนา)':undefined;
+    if(table==='GameRooms') row.pin=defaults(table).pin;
+  }
+  modal('<h2>'+esc(copy?'ทำสำเนา':id?'แก้ไข':'เพิ่ม')+' '+esc(names[table])+'</h2>'+(table==='QuestionBank'?'<p class="muted">เฉลยปรนัยใช้ดัชนีเริ่ม 0; หลายคำตอบ/เรียงลำดับใช้ [0,2]; จับคู่ใส่โจทย์แต่ละบรรทัดและเฉลยเป็น ["คำตอบ1","คำตอบ2"]; เติมคำใช้ข้อความ; อัตนัยไม่ต้องใส่เฉลย</p>':'')+'<form id="editForm"><div class="formGrid">'+schema.map(f=>formField(f,row)).join('')+'</div><button style="margin-top:15px">บันทึก</button></form>');
+  $('#editForm').onsubmit=async e=>{
+    e.preventDefault();
+    const data=new FormData(e.target);
+    const next=Object.assign({},row,{sample:false});
+    schema.forEach(([key,_,type])=>{
+      const v=data.get(key);
+      if(type==='questions') next[key]=data.getAll(key);
+      else if(type==='number') next[key]=Number(v);
+      else if(type==='bool') next[key]=v==='true';
+      else if(type==='lines') next[key]=String(v||'').split('\n').map(x=>x.trim()).filter(Boolean);
+      else if(type==='json') {
+        try { next[key]=JSON.parse(v); } catch(e) { next[key]=v; }
+      } else if(type==='datetime-local') next[key]=v?new Date(v).toISOString():'';
+      else next[key]=v;
+    });
+    await saveRecord(table,next);
+  };
+}
+async function saveRecord(table,row) {
+  try {
+    await call('save',{table,row},state.teacher);
+    closeModal();
+    toast('บันทึกสำเร็จ');
+    await loadAdmin(table);
+  } catch(e) { fail(e); }
+}
+function wizard() {
+  const keys=['school','teacher','year','term','logo','background'];
+  modal('<h2>ตั้งค่าข้อมูลโรงเรียน</h2><form id="wizardForm"><div class="formGrid">'+keys.map((k,i)=>formField([k,['ชื่อโรงเรียน','ชื่อครู','ปีการศึกษา','ภาคเรียน','URL โลโก้','URL พื้นหลัง'][i]],{[k]:setting(k)})).join('')+'</div><button style="margin-top:12px">บันทึกข้อมูล</button></form>');
+  $('#wizardForm').onsubmit=async e=>{
+    e.preventDefault();
+    try {
+      const rows=keys.map(key=>Object.assign({},state.data.Settings.find(r=>r.key===key),{key,value:new FormData(e.target).get(key),sample:false}));
+      await call('import',{table:'Settings',rows},state.teacher);
+      closeModal();
+      await loadAdmin('dashboard');
+      toast('ตั้งค่าเรียบร้อย');
+    } catch(error) { fail(error); }
+  };
+}
+function grading() {
+  const rows=state.data.StudentAnswers.filter(r=>r.pending||state.data.ManualGrading.some(g=>g.answerId===r.id));
+  $('#content').innerHTML='<h1>ตรวจข้อเขียน</h1><div class="panel"><button class="ghost" id="reloadGrade">รีเฟรช</button>'+tableHtml(rows.map(r=>Object.assign({},r,{prompt:r.originalPrompt||byId('QuestionBank',r.questionId)?.prompt,nickname:byId('GameSessions',r.sessionId)?.nickname})),['nickname','prompt','response','max','score','pending'],r=>'<button data-grade="'+esc(r.id)+'">ตรวจ</button>')+'</div>';
+  $('#reloadGrade').onclick=()=>loadAdmin();
+  app.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{
+    const a=byId('StudentAnswers',b.dataset.grade);
+    const q=byId('QuestionBank',a.questionId);
+    modal('<h2>ตรวจคำตอบ</h2><p>'+esc(a.originalPrompt||q?.prompt)+'</p><div class="panel">'+esc(a.response)+'</div><p>เกณฑ์: '+esc(a.originalRubric||q?.rubric)+'</p><form id="gradeForm"><label>คะแนน (เต็ม '+a.max+')</label><input type="number" name="score" min="0" max="'+a.max+'" step=".5" required value="'+a.score+'"><label>ข้อเสนอแนะ</label><textarea name="feedback">'+esc(a.feedback)+'</textarea><button style="margin-top:10px">บันทึกคะแนน</button></form>');
+    $('#gradeForm').onsubmit=async e=>{
+      e.preventDefault();
+      try {
+        await call('grade',Object.assign({id:a.id},Object.fromEntries(new FormData(e.target))),state.teacher);
+        closeModal();
+        await loadAdmin();
+      } catch(error) { fail(error); }
+    };
+  });
+}
+function reports() {
+  const d=state.data;
+  const scores=d.Scores;
+  const settled=scores.filter(r=>!r.pending);
+  const questionRows=d.QuestionBank.map(q=>{
+    const answers=d.StudentAnswers.filter(a=>a.questionId===q.id&&!a.pending);
+    const correct=answers.filter(a=>a.score===a.max).length;
+    return {prompt:q.prompt,count:answers.length,correct,percent:answers.length?Math.round(correct/answers.length*100):0};
+  }).filter(r=>r.count).sort((a,b)=>a.percent-b.percent);
+  const teams={};
+  settled.filter(r=>r.team).forEach(r=>{
+    const k=r.roomId+' / '+r.team;
+    teams[k]=(teams[k]||0)+r.score;
+  });
+  const classroom=d.Classrooms.map(c=>{
+    const ids=d.Students.filter(s=>s.classroomId===c.id).map(s=>s.id);
+    const list=settled.filter(r=>ids.includes(r.studentId));
+    return {name:c.name,count:list.length,percent:list.length?Math.round(list.reduce((n,r)=>n+r.percent,0)/list.length):0};
+  });
+  const absent=d.Students.filter(s=>!scores.some(r=>r.studentId===s.id));
+  const subjects=d.Subjects.map(s=>{
+    const rooms=d.GameRooms.filter(r=>byId('QuizSets',r.quizId)?.subjectId===s.id).map(r=>r.id);
+    const list=settled.filter(r=>rooms.includes(r.roomId));
+    return {name:s.name,count:list.length,percent:list.length?Math.round(list.reduce((n,r)=>n+r.percent,0)/list.length):0};
+  });
+  $('#content').innerHTML='<h1>รายงานผลการเรียนรู้</h1><div class="toolbar"><button id="printReport">พิมพ์ A4 / PDF</button><button class="ghost" id="csvReport">ส่งออกคะแนน CSV</button><button class="ghost" id="refreshReport">รีเฟรช</button></div><div class="panel" style="margin-top:14px"><h2>เฉลี่ยรายห้อง</h2>'+classroom.map(r=>'<p>'+esc(r.name)+' · '+r.count+' รอบ · '+r.percent+'%</p><div class="bar"><i style="width:'+r.percent+'%"></i></div>').join('')+'</div><div class="panel" style="margin-top:14px"><h2>เฉลี่ยรายวิชา</h2>'+tableHtml(subjects,['name','count','percent'])+'</div><div class="panel" style="margin-top:14px"><h2>อันดับคะแนน (สำหรับครู)</h2>'+tableHtml(settled.slice().sort((a,b)=>b.percent-a.percent),['nickname','roomId','score','max','percent'])+'</div><div class="panel" style="margin-top:14px"><h2>คะแนนรวมทีม</h2>'+tableHtml(Object.entries(teams).map(([name,score])=>({name,score})).sort((a,b)=>b.score-a.score),['name','score'])+'</div><div class="panel" style="margin-top:14px"><h2>วิเคราะห์ข้อสอบ (ถูกน้อยไปมาก)</h2>'+tableHtml(questionRows,['prompt','count','correct','percent'])+'</div><div class="panel" style="margin-top:14px"><h2>ยังไม่มีผลการสอบ</h2>'+tableHtml(absent,['name','number','classroomId'])+'</div>';
+  $('#printReport').onclick=()=>window.print();
+  $('#csvReport').onclick=()=>download('KCQS-scores.csv',csv(scores),'text/csv');
+  $('#refreshReport').onclick=()=>loadAdmin();
+}
+function backup() {
+  $('#content').innerHTML='<h1>นำเข้า / ส่งออก / สำรอง</h1><div class="panel"><h2>สำรองข้อมูล</h2><p>ไฟล์ JSON มีข้อมูลนักเรียนและเฉลย เก็บในที่ปลอดภัย</p><button id="backupAll">ดาวน์โหลด JSON</button></div><div class="panel" style="margin-top:14px"><h2>นำเข้า CSV หรือ JSON</h2><form id="importForm"><label>ตาราง</label><select name="table">'+Object.keys(fields).map(t=>'<option value="'+t+'">'+esc(names[t])+'</option>').join('')+'</select><label>ไฟล์</label><input name="file" type="file" accept=".json,.csv" required><button style="margin-top:10px">นำเข้า</button></form><p class="muted">JSON เป็น array ของแถว หรือออบเจ็กต์ตามชื่อตาราง ใช้ CSV ที่ส่งออกจากโปรแกรมเป็นต้นแบบ</p></div><div class="panel" style="margin-top:14px"><h2>ข้อมูลตัวอย่าง</h2><button class="danger" id="clearSamples">ลบเฉพาะรายการที่มีเครื่องหมาย sample</button></div>';
+  $('#backupAll').onclick=()=>download('KCQS-backup.json',JSON.stringify(state.data,null,2),'application/json');
+  $('#importForm').onsubmit=async e=>{
+    e.preventDefault();
+    try {
+      const form=new FormData(e.target);
+      const file=form.get('file');
+      if(file.size>5*1024*1024) throw new Error('ไฟล์ใหญ่เกิน 5 MB');
+      const table=form.get('table');
+      const text=await file.text();
+      const parsed=file.name.toLowerCase().endsWith('.csv')?parseCSV(text):JSON.parse(text);
+      const rows=Array.isArray(parsed)?parsed:parsed[table];
+      if(!Array.isArray(rows)) throw new Error('ไม่พบ array ของตาราง');
+      if(!confirm('นำเข้า '+rows.length+' รายการ? ID เดิมจะถูกอัปเดต')) return;
+      await call('import',{table,rows},state.teacher);
+      toast('นำเข้าเรียบร้อย');
+      await loadAdmin(table);
+    } catch(error) { fail(error); }
+  };
+  $('#clearSamples').onclick=async()=>{
+    if(confirm('ลบเฉพาะข้อมูลตัวอย่าง? ตรวจสอบว่าข้อมูลจริงไม่อ้างอิงรายการตัวอย่าง')) {
+      try { await call('clearSamples',{},state.teacher); await loadAdmin(); } catch(e) { fail(e); }
+    }
+  };
+}
+function guide(admin) {
+  const steps=admin?['เชื่อม Google Sheets เดิมและเรียก setupSystem','ตั้งค่าข้อมูลโรงเรียน ห้องเรียน วิชา และรายชื่อนักเรียน','เพิ่มคำถามในคลัง เลือกข้อในชุดข้อสอบ','สร้างห้องเกม เลือกโหมดและธีม เปิดห้อง','แชร์รหัสห้อง 6 หลักให้นักเรียน','ตรวจข้อเขียนและรีเฟรชผลคะแนน','พิมพ์รายงานหรือส่งออก CSV']:['รับรหัสห้องจากครู','กรอกชื่อ เลขที่ และเลือกตัวละคร','เลื่อนแขนกล ซ้าย/ขวา แล้วกด GRAB','ตอบคำถามและยืนยัน','คีบลูกบอลถัดไปจนจบ','ดูผลคะแนนตามที่ครูตั้งค่า'];
+  const html='<h2>คู่มือ'+(admin?'ครู':'นักเรียน')+'</h2><ol>'+steps.map(s=>'<li style="padding:8px">'+esc(s)+'</li>').join('')+'</ol><p class="muted">ใช้ลูกศรและ Spacebar ได้ หากไม่ได้อยู่ในช่องกรอกข้อมูล</p>';
+  if(admin) $('#content').innerHTML='<div class="panel">'+html+'</div>';
+  else modal(html);
+}
+$('#homeButton').onclick=goHome;
+$('#teacherButton').onclick=loginDialog;
+$('#soundButton').onclick=()=>{
+  state.sound=!state.sound;
+  $('#soundButton').textContent=state.sound?'🔊':'🔇';
+  if(state.sound) sound();
+};
+loadPublic().then(goHome).catch(e=>{
+  goHome();
+  fail(e);
+});
+</script>
+
+</body>
+</html>
